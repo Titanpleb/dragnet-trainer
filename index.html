@@ -183,6 +183,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .qtop .src{color:var(--mut)}
 .qt{font-size:clamp(18px,2.4vw,21px);font-weight:500;line-height:1.45}
 .qt p{margin:0}
+.pqimg{display:block;max-width:100%;height:auto;margin:0 auto 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.zoomhint{display:block;text-align:center;font-size:13px;color:var(--mut);margin:-8px 0 12px}
+.pqimg{cursor:zoom-in}
+.zoomo{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;gap:10px;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}
+.zoomo .btn{align-self:flex-end}
+.zsc{flex:1;overflow:auto;background:#fff;border-radius:10px;-webkit-overflow-scrolling:touch}
+.zsc img{display:block;width:auto;max-width:none;min-width:100%}
 .psg{background:var(--sub);border-radius:12px;padding:14px 16px;font-size:16px;font-weight:400;line-height:1.65;margin-bottom:14px}
 .stmt{font-weight:600}
 [hidden]{display:none!important}
@@ -1112,16 +1119,18 @@ function startQuiz(mode,scope,opt={}){
   else if(scope==="mock"){list=buildMixed(20,[1,1,1,1.2,1,2.2,2,2],.6);label="Full mock · 20 in 20"}
   else if(scope==="mist"){list=S.mist.slice(0,15).map(m=>({...m.q,mid:m.id}));label="Redo mistakes"}
   else if(scope==="retry"){list=opt.list;label="Retry wrong answers"}
-  else if(scope==="pq"||scope==="pqmix"){list=pqList(scope==="pq"?opt.t:null);label=scope==="pq"?`Verbal test ${opt.t} · ${mode==="exam"?"Live test":"Practice"}`:`Random verbal paper · ${mode==="exam"?"Live test":"Practice"}`}
+  else if(scope==="pq"||scope==="pqmix"){const sec=opt.sec||"verbal",nm=SEC[sec].name;list=pqList(sec,scope==="pq"?opt.t:null);label=scope==="pq"?`${nm} test ${opt.t} · ${mode==="exam"?"Live test":"Practice"}`:`Random ${nm.toLowerCase()} paper · ${mode==="exam"?"Live test":"Practice"}`}
   else if(scope==="topic"){list=build(opt.day,10,"mix",opt.topic);label=`Day ${opt.day} · ${opt.topic}`}
   else{const day=+scope;list=build(day,+p.n,p.src);label=`Day ${day} · ${mode==="exam"?"Exam":mode==="timed"?"Timed":"Practice"}`}
   if(!list||!list.length){toast("No questions available for that selection yet.");return}
-  Q={mode,scope,label,list,i:0,ans:list.map(()=>({c:null,ok:null,secs:0,hint:false,to:false,flag:false,tag:null})),t0:Date.now(),qt0:Date.now(),per,total:list.length*60,xp:0,done:false,confirm:false,day:+scope||null,pq:scope==="pq"||scope==="pqmix",pqt:opt.t||null};
+  Q={mode,scope,label,list,i:0,ans:list.map(()=>({c:null,ok:null,secs:0,hint:false,to:false,flag:false,tag:null})),t0:Date.now(),qt0:Date.now(),per,total:list.length*60,xp:0,done:false,confirm:false,day:+scope||null,pq:scope==="pq"||scope==="pqmix",pqt:opt.t||null,pqsec:opt.sec||"verbal"};
   V={...V,v:"quiz"};render();startTimer();
 }
 function record(q,a){
   const ok=a.ok;S.ans++;if(ok){S.cor++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;S.time+=a.secs;
-  if(q.pq){const P=pqS(),ty=P.types[KEYS[q.a]]||(P.types[KEYS[q.a]]={a:0,c:0});P.a++;ty.a++;if(ok){P.c++;ty.c++}}
+  if(q.pq){const P=pqS();P.sec=P.sec||{};const s=P.sec[q.pq]||(P.sec[q.pq]={a:0,c:0});s.a++;if(ok)s.c++;
+    if(q.pq==="verbal"){const ty=P.types[KEYS[q.a]]||(P.types[KEYS[q.a]]={a:0,c:0});P.a++;ty.a++;if(ok){P.c++;ty.c++}}
+    else{P.ntypes=P.ntypes||{};const ty=P.ntypes[q.topic]||(P.ntypes[q.topic]={a:0,c:0});ty.a++;if(ok)ty.c++}}
   else{const dd=S.days[q.day]||(S.days[q.day]={a:0,c:0,t:0});dd.a++;if(ok)dd.c++;dd.t+=a.secs;
   const tk=q.day+"|"+q.topic,tt=S.topics[tk]||(S.topics[tk]={a:0,c:0});tt.a++;if(ok)tt.c++;}
   const td=today(),dt=S.dates[td]||(S.dates[td]={a:0,c:0});dt.a++;if(ok)dt.c++;
@@ -1141,7 +1150,7 @@ function finish(){
   Q.done=true;stopTimer();dropQ();
   const n=Q.list.length,c=Q.ans.filter(a=>a.ok).length,secs=Math.round((Date.now()-Q.t0)/1000),pct=Math.round(c/n*100);
   S.sessions.unshift({d:today(),l:Q.label,m:Q.mode,n,c,s:secs});S.sessions=S.sessions.slice(0,40);
-  if(Q.pq&&Q.mode==="exam"){const P=pqS(),k=Q.pqt?"v"+Q.pqt:"vmix",r=P.tests[k]||(P.tests[k]={best:0,att:0,last:0});r.att++;r.last=pct;r.best=Math.max(r.best,pct)}
+  if(Q.pq&&Q.mode==="exam"){const P=pqS(),k=Q.pqt?SEC[Q.pqsec||"verbal"].k+Q.pqt:SEC[Q.pqsec||"verbal"].k+"mix",r=P.tests[k]||(P.tests[k]={best:0,att:0,last:0});r.att++;r.last=pct;r.best=Math.max(r.best,pct)}
   const bk=Q.scope==="mock"?"mock":Q.scope==="all"?"speed":null;if(bk&&(!S.bests[bk]||pct>S.bests[bk]))S.bests[bk]=pct;
   const dmax=Math.max(0,...Object.values(S.dates).map(x=>x.a));S.bests.day=dmax;
   save();V={...V,v:"result"};render();window.scrollTo(0,0);
@@ -1155,11 +1164,12 @@ const mmss=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(
 
 /* ---------- quiz view ---------- */
 function vQuiz(){
+  try{Q.list.slice(Q.i+1,Q.i+3).forEach(x=>{const m=/src="([^"]+)"/.exec(x.q);if(m){const im=new Image();im.src=m[1]}})}catch(e){}
   const q=Q.list[Q.i],a=Q.ans[Q.i],exam=Q.mode==="exam",n=Q.list.length,shown=a.c!==null&&!exam;
   const done=Q.ans.filter(x=>x.c!==null).length,pct=Math.round((exam?done:Q.i+(a.c!==null?1:0))/n*100);
   const opts=q.opts.map((o,k)=>{let cls="";if(exam&&a.c===k)cls="sel";if(shown){if(k===q.a)cls="right";else if(k===a.c)cls="wrong"}const mk=shown&&k===q.a?"Correct":shown&&k===a.c?"Your pick":"";return `<button class="opt ${cls}" data-act="opt" data-i="${k}" ${shown?"disabled":""}><span class="bub">${L5[k]}</span><span>${esc(o)}</span><span class="mk">${mk}</span></button>`}).join("");
   let fb="";
-  if(shown){const ok=a.ok;fb=`<div class="fb ${ok?"ok":"no"}"><b>${a.to?"Time’s up.":ok?"Correct.":"Not quite."}</b>${ok?"":`<span>Answer: <strong>${L5[q.a]}. ${esc(q.opts[q.a])}</strong></span>`}<p>${esc(q.exp)}</p>${!ok?`<div class="why"><span>Why did you miss it?</span>${TAGS.map(t=>`<button class="${a.tag===t?"on":""}" data-act="tag" data-tag="${t}">${t}</button>`).join("")}</div>`:""}</div>`}
+  if(shown){const ok=a.ok;fb=`<div class="fb ${ok?"ok":"no"}"><b>${a.to?"Time’s up.":ok?"Correct.":"Not quite."}</b>${ok?"":`<span>Answer: <strong>${L5[q.a]}. ${esc(q.opts[q.a])}</strong></span>`}<p style="white-space:pre-line">${esc(q.exp)}</p>${!ok?`<div class="why"><span>Why did you miss it?</span>${TAGS.map(t=>`<button class="${a.tag===t?"on":""}" data-act="tag" data-tag="${t}">${t}</button>`).join("")}</div>`:""}</div>`}
   const hint=!exam&&a.c===null?(a.hint?`<p class="hint"><b>Hint:</b> ${esc(q.hint||D.HINTS[q.topic]||"Decode the question first: what quantity, which figures, which base?")}</p>`:`<div><button class="ghost" data-act="hint">Show a hint (halves the XP)</button></div>`):"";
   const pal=exam?`<div class="pal">${Q.list.map((_,k)=>`<button class="${k===Q.i?"cur ":""}${Q.ans[k].c!==null?"done ":""}${Q.ans[k].flag?"flag":""}" data-act="jump" data-i="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("")}</div>`:"";
   const unans=Q.ans.filter(x=>x.c===null).length;
@@ -1167,7 +1177,7 @@ function vQuiz(){
    :shown?`<div class="qfoot"><span class="mut small">${a.ok?`+${a.hint?5:10}${a.secs<30?" +5 speed":""} XP · `:""}${Math.round(a.secs)}s</span><span class="sp"></span><button class="btn pri" data-act="nextq">${Q.i<n-1?"Next question":"See results"}</button></div>`:"";
   return `<section class="quiz"><div class="qbar"><button class="btn" data-act="quit" style="min-height:40px">Quit</button><div class="qmeta"><b>${esc(Q.label)}</b><span>Question ${Q.i+1} of ${n}${Q.mode==="practice"?` · streak ${S.streak}`:""}</span></div><div class="tmr" id="tmr">${exam?mmss(Q.total):Q.mode==="timed"?"1:00":"0:00"}</div></div>
   <div class="prog"><i style="width:${pct}%"></i></div>${pal}
-  <article class="card qcard"><div class="qtop"><span class="tag">${q.pq?`Verbal · Test ${q.t}`:`Day ${q.day} · ${esc(q.topic)}`}</span><span class="src">${esc(q.src)}${q.mid?" · from your mistakes":""}</span></div>${q.data?fig(q.data):""}<div class="qt">${q.q}</div><div class="opts">${opts}</div>${hint}${fb}</article>${foot}
+  <article class="card qcard"><div class="qtop"><span class="tag">${q.pq?`${q.pq==="numerical"?"Numerical":"Verbal"} · Test ${q.t}`:`Day ${q.day} · ${esc(q.topic)}`}</span><span class="src">${esc(q.src)}${q.mid?" · from your mistakes":""}</span></div>${q.data?fig(q.data):""}<div class="qt">${q.q}</div><div class="opts">${opts}</div>${hint}${fb}</article>${foot}
   <p class="kbd">Keys: A–${L5[q.opts.length-1]} or 1–${q.opts.length} to answer${exam?", ← → to move":", Enter for next, H for a hint"}.</p></section>`;
 }
 
@@ -1175,10 +1185,10 @@ function vQuiz(){
 function vResult(){
   const n=Q.list.length,c=Q.ans.filter(a=>a.ok).length,pct=Math.round(c/n*100),avg=Math.round(Q.ans.reduce((s,a)=>s+a.secs,0)/n);
   const v=pct>=90?["Strong accuracy","Repeat with tighter timing and fresh data."]:pct>=75?["Good foundation","Review every question that took over 60 seconds."]:pct>=55?["Needs targeted practice","Revisit the weak topics below, then retry."]:["Rebuild the basics","Work untimed through the lessons before adding speed pressure."];
-  const bt={};Q.list.forEach((q,k)=>{const key=q.pq?q.topic:`Day ${q.day} · ${q.topic}`;const b=bt[key]||(bt[key]={a:0,c:0});b.a++;if(Q.ans[k].ok)b.c++});
+  const bt={};Q.list.forEach((q,k)=>{const key=q.pq?(q.pq==="numerical"?q.topic:q.topic):`Day ${q.day} · ${q.topic}`;const b=bt[key]||(bt[key]={a:0,c:0});b.a++;if(Q.ans[k].ok)b.c++});
   const rows=Object.entries(bt).sort((x,y)=>x[1].c/x[1].a-y[1].c/y[1].a).map(([k,b])=>{const p=Math.round(b.c/b.a*100);return `<div class="trow"><span>${esc(k)}</span><div class="trk"><i class="${p<60?"lo":p>=80?"hi":""}" style="width:${Math.max(4,p)}%"></i></div><b>${b.c}/${b.a}</b></div>`}).join("");
   const wrong=Q.list.filter((q,k)=>!Q.ans[k].ok);
-  const rev=Q.list.map((q,k)=>{const a=Q.ans[k];return `<div class="rv"><span class="st ${a.ok?"ok":"no"}">${k+1}. ${a.ok?"Correct":a.to?"Timed out":a.c===-1?"Not answered":"Wrong"} · ${Math.round(a.secs)}s</span><div class="q">${q.rq||q.q}</div>${q.data?`<p class="small mut">Uses: ${esc(q.data.title)}</p>`:""}<p class="a">${a.c>=0&&!a.ok?`Your answer: ${L5[a.c]}. ${esc(q.opts[a.c])} · `:""}Correct: <b>${L5[q.a]}. ${esc(q.opts[q.a])}</b></p><p class="e">${esc(q.exp)}</p></div>`}).join("");
+  const rev=Q.list.map((q,k)=>{const a=Q.ans[k];return `<div class="rv"><span class="st ${a.ok?"ok":"no"}">${k+1}. ${a.ok?"Correct":a.to?"Timed out":a.c===-1?"Not answered":"Wrong"} · ${Math.round(a.secs)}s</span><div class="q">${q.rq||q.q}</div>${q.data?`<p class="small mut">Uses: ${esc(q.data.title)}</p>`:""}<p class="a">${a.c>=0&&!a.ok?`Your answer: ${L5[a.c]}. ${esc(q.opts[a.c])} · `:""}Correct: <b>${L5[q.a]}. ${esc(q.opts[q.a])}</b></p><p class="e" style="white-space:pre-line">${esc(q.exp)}</p></div>`}).join("");
   Q.retry=wrong;
   return `<section class="res"><div class="card rtop"><span class="ring" style="--m:${pct}"><b>${c}/${n}</b></span><div><span class="mut small">${esc(Q.label)}</span><h1>${v[0]}</h1><p>${pct}% correct · ${avg}s average per question · +${Q.xp} XP. ${v[1]}</p><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">Retry the ${wrong.length} wrong</button>`:""}<button class="btn dk" data-act="again">${Q.pq?(Q.pqt?"Retake this test":"New random paper"):"New set, same mode"}</button><button class="btn" data-act="${Q.day?"day":"nav"}" data-d="${Q.day||""}" data-v="${Q.pq?"pq":"home"}">${Q.day?`Back to Day ${Q.day}`:Q.pq?"Past questions":"Home"}</button></div></div></div>
   <div class="card"><div class="hdr"><h2>${Q.pq?"By correct answer":"By topic"}</h2><span class="mut small">weakest first</span></div>${rows}</div>
@@ -1201,21 +1211,29 @@ function openDeckSilent(d){const list=deck(d).map(c=>[(S.cards[c.id]||0)+Math.ra
 function cardMove(ok){const c=CD.list[CD.i];S.cards[c.id]=ok?Math.min(5,(S.cards[c.id]||0)+1):0;save();CD.flip=false;CD.i++;if(CD.i>=CD.list.length){openDeckSilent(CD.d);toast("Deck complete — reshuffled with weakest cards first.")}render()}
 
 /* ---------- past questions ---------- */
+const SEC={verbal:{name:"Verbal",k:"v"},numerical:{name:"Numerical",k:"n"}};
 function pqQ(T,q){const p=T.passages[q.p];return {id:`pqv${T.t}-${q.n}`,day:0,pq:"verbal",t:T.t,n:q.n,topic:`“${KEYS[q.a]}” statements`,src:`Prep pack · Verbal test ${T.t} · Q${q.n}`,q:`<div class="psg">${esc(p)}</div><p class="stmt">${esc(q.s)}</p>`,rq:`<p class="stmt" style="font-size:16px">${esc(q.s)}</p>`,opts:KEYS.slice(),a:q.a,exp:(q.e||"")+(q.d?` — ${q.d}`:""),hint:"Use only the passage. True: it says so or it follows directly. False: the passage contradicts it. Cannot Say: the passage doesn’t settle it.",ns:true}}
-function pqList(t){const V0=PQ.verbal;if(t)return V0[t-1].qs.map(q=>pqQ(V0[t-1],q));
+function pqN(T,q){const im=`<img class="pqimg" src="pq/img/${esc(q.img)}" alt="Chart or table for this question" data-act="zoom"><span class="zoomhint">Tap the chart to enlarge</span>`;return {id:`pqn${T.t}-${q.n}`,day:0,pq:"numerical",t:T.t,n:q.n,topic:q.k,src:`Prep pack · Numerical test ${T.t} · Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:`${im}<p class="stmt" style="font-size:16px">${esc(q.q)}</p>`,opts:q.o.slice(),a:q.a,exp:q.e||"",hint:"Find the exact row, column and year first, check the units, then estimate before you calculate.",ns:true}}
+function pqList(sec,t){
+  if(sec==="numerical"){const N=PQ.numerical;if(t)return N[t-1].qs.map(q=>pqN(N[t-1],q));const all=[];N.forEach(T=>T.qs.forEach(q=>all.push(pqN(T,q))));return D.shuf(all).slice(0,20)}
+  const V0=PQ.verbal;if(t)return V0[t-1].qs.map(q=>pqQ(V0[t-1],q));
   const groups=[];V0.forEach(T=>T.passages.forEach((p,i)=>{const qs=T.qs.filter(q=>q.p===i);if(qs.length)groups.push(qs.map(q=>pqQ(T,q)))}));
   const out=[];D.shuf(groups).forEach(g=>{if(out.length<20)out.push(...g.slice(0,20-out.length))});return out}
 function vPQ(){
   if(!PQ)return `<div class="card"><h2>Past questions</h2><p class="mut">Loading…</p></div>`;
-  const P=pqS(),tests=PQ.verbal,done=tests.filter(T=>P.tests["v"+T.t]).length,bests=Object.values(P.tests).map(r=>r.best),avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):null;
-  const typeRows=KEYS.map(k=>{const x=P.types[k];const p=x&&x.a?Math.round(x.c/x.a*100):null;return `<div class="trow"><span>Key is “${k}”</span><div class="trk"><i class="${p===null?"":p<60?"lo":p>=80?"hi":""}" style="width:${p===null?0:Math.max(3,p)}%"></i></div><b>${p===null?"—":`${p}% · ${x.a}`}</b></div>`}).join("");
-  const card=T=>{const r=P.tests["v"+T.t];return `<article class="card dcard"><div class="top2"><span class="ring" style="--m:${r?r.best:0}"><b>${T.t}</b></span><div><h3>Verbal test ${T.t}</h3><span class="small mut">${T.qs.length} statements · ${T.passages.length} passages${T.qs.length<20?" · the pack is missing part of this test":""}</span></div></div><p class="small mut">${r?`Best ${r.best}% · last ${r.last}% · ${r.att} attempt${r.att===1?"":"s"}`:"Not attempted"}</p><div class="row"><button class="btn dk" data-act="start" data-mode="exam" data-scope="pq" data-t="${T.t}">Live test · ${T.qs.length} min</button><button class="btn" data-act="start" data-mode="practice" data-scope="pq" data-t="${T.t}">Practice</button></div></article>`};
-  return `<section class="dhead"><div><div class="dnum">From your Dragnet prep pack</div><h1>Past questions</h1><div class="chips"><span>Verbal: ${tests.reduce((a,T)=>a+T.qs.length,0)} questions in ${tests.length} tests</span><span>Numerical: coming next</span><span>Abstract: coming after</span></div></div>
-  <div class="dstat"><span class="ring" style="--m:${avg||0}"><b>${avg===null?"—":avg+"%"}</b></span><p><b>Live tests</b><br>${done} of ${tests.length} taken<br>${P.a} statements answered<br>${P.a?Math.round(P.c/P.a*100)+"% correct":"No attempts yet"}</p></div></section>
-  <section class="grid2"><div class="card"><h2>How the live test works</h2><p class="mut" style="margin:8px 0 12px">Like the pack’s paper: 20 statements, 20 minutes, one minute each on average. Read each passage and decide True, False or Cannot Say using the passage alone.</p><ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>The clock runs for the whole test and submits automatically at zero.</li><li>Move freely between questions, change answers and flag ones to revisit.</li><li>No marks or explanations until you submit. Then you get the pack’s explanation for every statement.</li><li>Equal marks and no negative marking, as the pack states. Your real invite’s rules take priority.</li></ul><div class="row" style="margin-top:14px"><button class="btn pri" data-act="start" data-mode="exam" data-scope="pqmix">Random 20-question paper</button></div></div>
-  <div class="card"><h2>Where your verbal marks go</h2><p class="mut small" style="margin:6px 0 10px">Accuracy split by the correct answer. A low “Cannot Say” score usually means you’re filling gaps with outside knowledge.</p>${typeRows}</div></section>
-  <h2 style="margin:22px 0 12px">Verbal tests</h2><div class="dlist">${tests.map(card).join("")}</div>
-  <p class="small mut" style="margin-top:16px">Four answers in the pack are debatable (Test 5 Q4, Test 8 Q1, Q6 and Q13). They’re scored by the pack’s key, and the review explains the issue.</p>`;
+  const sec=V.pqsec&&PQ[V.pqsec]?V.pqsec:"verbal",P=pqS(),k=SEC[sec].k,tests=PQ[sec],sc=(P.sec&&P.sec[sec])||{a:0,c:0};
+  const done=tests.filter(T=>P.tests[k+T.t]).length,bests=tests.map(T=>P.tests[k+T.t]).filter(Boolean).map(r=>r.best),avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):null,total=tests.reduce((a,T)=>a+T.qs.length,0);
+  const bar=(lab,x)=>{const p=x&&x.a?Math.round(x.c/x.a*100):null;return `<div class="trow"><span>${esc(lab)}</span><div class="trk"><i class="${p===null?"":p<60?"lo":p>=80?"hi":""}" style="width:${p===null?0:Math.max(3,p)}%"></i></div><b>${p===null?"—":`${p}% · ${x.a}`}</b></div>`};
+  const split=sec==="verbal"?KEYS.map(x=>bar(`Key is “${x}”`,P.types[x])).join(""):["Totals & look-ups","Percentages & change","Averages","Ratios","Currency conversion","Statements & rules"].map(x=>bar(x,(P.ntypes||{})[x])).join("");
+  const card=T=>{const r=P.tests[k+T.t],n=T.qs.length;return `<article class="card dcard"><div class="top2"><span class="ring" style="--m:${r?r.best:0}"><b>${T.t}</b></span><div><h3>${SEC[sec].name} test ${T.t}</h3><span class="small mut">${n} questions${sec==="verbal"?` · ${T.passages.length} passages`:""}${sec==="verbal"&&n<20?" · the pack is missing part of this test":""}</span></div></div><p class="small mut">${r?`Best ${r.best}% · last ${r.last}% · ${r.att} attempt${r.att===1?"":"s"}`:"Not attempted"}</p><div class="row"><button class="btn dk" data-act="start" data-mode="exam" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Live test · ${n} min</button><button class="btn" data-act="start" data-mode="practice" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Practice</button></div></article>`};
+  const how=sec==="verbal"?"Read each passage and decide True, False or Cannot Say using the passage alone.":"Each question comes with its chart or table, exactly as in the pack. Work without a calculator — the pack says calculators usually aren’t allowed.";
+  return `<section class="dhead"><div><div class="dnum">From your Dragnet prep pack</div><h1>Past questions</h1><div class="chips"><span>Verbal: ${PQ.verbal.reduce((a,T)=>a+T.qs.length,0)} in ${PQ.verbal.length} tests</span>${PQ.numerical?`<span>Numerical: ${PQ.numerical.reduce((a,T)=>a+T.qs.length,0)} in ${PQ.numerical.length} tests</span>`:""}<span>Abstract: coming next</span></div></div>
+  <div class="dstat"><span class="ring" style="--m:${avg||0}"><b>${avg===null?"—":avg+"%"}</b></span><p><b>${SEC[sec].name} live tests</b><br>${done} of ${tests.length} taken<br>${sc.a} answered<br>${sc.a?Math.round(sc.c/sc.a*100)+"% correct":"No attempts yet"}</p></div></section>
+  <div class="tabs" style="margin-top:0">${Object.keys(SEC).filter(s=>PQ[s]).map(s=>`<button class="${s===sec?"on":""}" data-act="pqsec" data-sec="${s}">${SEC[s].name}<small>${PQ[s].length} tests</small></button>`).join("")}<button disabled style="opacity:.5">Abstract<small>soon</small></button></div>
+  <section class="grid2"><div class="card"><h2>How the live test works</h2><p class="mut" style="margin:8px 0 12px">One minute per question, the pack’s pace. ${how}</p><ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>The clock runs for the whole test and submits automatically at zero.</li><li>Move freely between questions, change answers and flag ones to revisit.</li><li>No marks or explanations until you submit. Then you get the pack’s worked solution for every question.</li><li>Equal marks and no negative marking, as the pack states. Your real invite’s rules take priority.</li></ul><div class="row" style="margin-top:14px"><button class="btn pri" data-act="start" data-mode="exam" data-scope="pqmix" data-sec="${sec}">Random 20-question ${SEC[sec].name.toLowerCase()} paper</button></div></div>
+  <div class="card"><h2>Where your marks go</h2><p class="mut small" style="margin:6px 0 10px">${sec==="verbal"?"Accuracy split by the correct answer. A low “Cannot Say” score usually means you’re filling gaps with outside knowledge.":"Accuracy by question type (sorted roughly from the wording)."}</p>${split}</div></section>
+  <h2 style="margin:22px 0 12px">${SEC[sec].name} tests</h2><div class="dlist">${tests.map(card).join("")}</div>
+  ${sec==="verbal"?`<p class="small mut" style="margin-top:16px">Four answers in the pack are debatable (Test 5 Q4, Test 8 Q1, Q6 and Q13). They’re scored by the pack’s key, and the review explains the issue.</p>`:`<p class="small mut" style="margin-top:16px">Tests 2–11 have 30 questions although the pack’s instructions say 20; each live test gives one minute per question.</p>`}`;
 }
 
 /* ---------- stats ---------- */
@@ -1261,6 +1279,9 @@ document.addEventListener("click",e=>{
   if(act==="nav")return go(b.dataset.v);
   if(act==="day")return go("day",{day:+b.dataset.d||1,tab:V.v==="day"&&V.day===+b.dataset.d?V.tab:"learn"});
   if(act==="tab"){V.tab=b.dataset.t;return render()}
+  if(act==="zoom"){const o=document.createElement("div");o.className="zoomo";o.innerHTML=`<button class="btn" data-act="unzoom">Close</button><div class="zsc"><img src="${esc(b.getAttribute("src"))}" alt="Enlarged chart"></div>`;document.body.appendChild(o);return}
+  if(act==="unzoom"){const o=document.querySelector(".zoomo");if(o)o.remove();return}
+  if(act==="pqsec"){V.pqsec=b.dataset.sec;return render()}
   if(act==="pref"){S.prefs[b.dataset.k]=b.dataset.val;save();return render()}
   if(act==="reveal"){const s=b.nextElementSibling;s.hidden=!s.hidden;b.textContent=s.hidden?"Show answer":"Hide";return}
   if(act==="resume"){if(Q&&!Q.done){V={...V,v:"quiz"};render();startTimer();return}return resumeQ()}
@@ -1268,7 +1289,7 @@ document.addEventListener("click",e=>{
   if(act==="backup"){const t=JSON.stringify(S);const box=$("#cpbox");const show=()=>{box.innerHTML=`<p class="small mut" style="margin-top:10px">Select all and copy this backup code:</p><textarea class="cp" readonly>${esc(t)}</textarea>`;const ta=box.querySelector("textarea");ta.focus();ta.select()};try{navigator.clipboard.writeText(t).then(()=>toast("Backup code copied. Keep it somewhere safe."),show)}catch(err){show()}return}
   if(act==="restore"){$("#cpbox").innerHTML=`<p class="small mut" style="margin-top:10px">Paste a backup code, then tap Restore. This replaces the progress on this device.</p><textarea class="cp" id="rsin" aria-label="Backup code"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="dorestore">Restore</button></div>`;return}
   if(act==="dorestore"){try{const x=JSON.parse($("#rsin").value.trim());if(typeof x!=="object"||typeof x.ans!=="number")throw 0;S=Object.assign(S0(),x);save();toast("Progress restored.");return render()}catch(err){toast("That doesn’t look like a valid backup code.");return}}
-  if(act==="start")return startQuiz(b.dataset.mode,b.dataset.scope,{t:+b.dataset.t||null});
+  if(act==="start")return startQuiz(b.dataset.mode,b.dataset.scope,{t:+b.dataset.t||null,sec:b.dataset.sec||"verbal"});
   if(act==="topic")return startQuiz("practice","topic",{day:+b.dataset.d,topic:b.dataset.t});
   if(!Q&&["opt","hint","nextq","quit","tag","prev","flag","jump","submit","retry"].includes(act))return;
   if(act==="opt")return answer(+b.dataset.i);
@@ -1279,9 +1300,9 @@ document.addEventListener("click",e=>{
   if(act==="flag"){Q.ans[Q.i].flag=!Q.ans[Q.i].flag;return render()}
   if(act==="submit"){const un=Q.ans.filter(x=>x.c===null).length;if(un&&!Q.confirm){Q.confirm=true;return render()}return finish()}
   if(act==="tag"){const a=Q.ans[Q.i],t=b.dataset.tag;if(a.tag)S.errs[a.tag]=Math.max(0,(S.errs[a.tag]||1)-1);a.tag=a.tag===t?null:t;if(a.tag)S.errs[a.tag]=(S.errs[a.tag]||0)+1;const m=S.mist.find(x=>x.id===a.mref);if(m)m.tag=a.tag;save();return render()}
-  if(act==="quit"){stopTimer();dropQ();const wasDay=Q.day;Q=null;return wasDay?go("day",{day:wasDay}):go("home")}
+  if(act==="quit"){stopTimer();dropQ();const wasDay=Q.day,wasPQ=Q.pq,sec=Q.pqsec;Q=null;return wasDay?go("day",{day:wasDay}):wasPQ?go("pq",{pqsec:sec}):go("home")}
   if(act==="retry"){const list=Q.retry.map(q=>({...q}));return startQuiz("practice","retry",{list})}
-  if(act==="again"&&V.v==="result"){if(Q.pq)return startQuiz(Q.mode,Q.pqt?"pq":"pqmix",{t:Q.pqt});return startQuiz(Q.mode,Q.scope==="retry"||Q.scope==="topic"?"smart":Q.scope)}
+  if(act==="again"&&V.v==="result"){if(Q.pq)return startQuiz(Q.mode,Q.pqt?"pq":"pqmix",{t:Q.pqt,sec:Q.pqsec});return startQuiz(Q.mode,Q.scope==="retry"||Q.scope==="topic"?"smart":Q.scope)}
   if(act==="deck")return openDeck(b.dataset.d);
   if(act==="flip"){CD.flip=!CD.flip;return render()}
   if(act==="got")return cardMove(true);
