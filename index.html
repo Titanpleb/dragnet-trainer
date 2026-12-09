@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 </style>
 <header class="top"><div class="topin">
 <button class="brand" data-act="nav" data-v="home"><i></i><span>Dragnet 8</span></button>
-<nav class="tnav" id="tnav"><button data-act="nav" data-v="home">Home</button><button data-act="nav" data-v="days">Lessons</button><button data-act="nav" data-v="pq" data-pqnav hidden>Past questions</button><button data-act="nav" data-v="cards">Flashcards</button><button data-act="nav" data-v="stats">Scoreboard</button></nav>
+<nav class="tnav" id="tnav"><button data-act="nav" data-v="home">Home</button><button data-act="nav" data-v="days">Lessons</button><button data-act="nav" data-v="pq" data-pqnav hidden>Past questions</button><button data-act="nav" data-v="exam" data-pqnav hidden>Exam</button><button data-act="nav" data-v="cards">Flashcards</button><button data-act="nav" data-v="stats">Scoreboard</button></nav>
 <div class="chipsT num" id="chips"></div>
 </div></header>
 
@@ -136,7 +136,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .dstat .ring b{background:var(--or);color:#111}
 .dstat p{font-size:14px;line-height:1.5}
 .launch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sub)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sub)}
+.seg button{flex:1 1 auto}
 .seg button{border:0;background:none;padding:0 14px;min-height:42px;cursor:pointer;font-weight:500;color:var(--mut)}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .lbl{font-size:14px;color:var(--mut);margin:12px 0 6px}
@@ -190,6 +191,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .zoomo .btn{align-self:flex-end}
 .zsc{flex:1;overflow:auto;background:#fff;border-radius:10px;-webkit-overflow-scrolling:touch}
 .zsc img{display:block;width:auto;max-width:none;min-width:100%}
+.exban{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--or);color:#111;border-color:var(--or);margin-bottom:18px}
+.exban h2{margin:2px 0 4px}.exban .btn{border-color:rgba(0,0,0,.25)}.exban .btn.pri{background:#111;color:#fff;border-color:#111}
+.simintro{display:grid;gap:12px;max-width:640px;margin:0 auto}.simintro .big{font-size:20px;font-weight:600}
+.btn.big{min-height:54px;font-size:17px}
+.simt td,.simt th{white-space:normal}
+.trap.gd b{color:var(--oink)}
+.pqimg.ab{background:#fff}.pqimg.odd{max-width:360px}
+@media(max-width:600px){.bnav button{font-size:11.5px}.bnav svg{width:20px;height:20px}}
 .psg{background:var(--sub);border-radius:12px;padding:14px 16px;font-size:16px;font-weight:400;line-height:1.65;margin-bottom:14px}
 .stmt{font-weight:600}
 [hidden]{display:none!important}
@@ -202,6 +211,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .opt.right{border-color:var(--ok);background:var(--oks)}.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--pan)}
 .opt.wrong{border-color:var(--bad);background:var(--bads)}.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:var(--pan)}
 .opt .mk{font-size:13px;font-weight:700}
+.opts.lt{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+.opts.lt .opt{grid-template-columns:1fr;justify-items:center;gap:2px;padding:8px 4px;min-height:60px}
+.opts.lt .bub{width:36px;height:36px;font-size:16px}
+.opts.lt .mk{font-size:14px;min-height:0}
 .opt.right .mk{color:var(--ok)}.opt.wrong .mk{color:var(--bad)}
 .hint{background:var(--sub);border-radius:12px;padding:10px 14px;font-size:15px}
 .fb{border-radius:14px;padding:14px 16px;display:grid;gap:8px}
@@ -284,6 +297,7 @@ textarea.cp{width:100%;min-height:160px;border:1px solid var(--line);border-radi
 <button data-act="nav" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
 <button data-act="nav" data-v="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Lessons</button>
 <button data-act="nav" data-v="pq" data-pqnav hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Past Qs</button>
+<button data-act="nav" data-v="exam" data-pqnav hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></svg>Exam</button>
 <button data-act="nav" data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</button>
 <button data-act="nav" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Scores</button>
 </nav>
@@ -996,7 +1010,7 @@ let S;try{S=Object.assign(S0(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catc
 let canSave=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}};
 const TAGS=["Misread","Wrong data","Formula","Denominator","Arithmetic","Units","Careless"];
-const L5="ABCDE";
+const L5="ABCDEF";
 const IC={
 smart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg>',
 speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M9 2h6"/></svg>',
@@ -1061,7 +1075,8 @@ function vHome(){
   const mode=(ic,act,t,s,extra="")=>`<button class="mode" data-act="${act}" ${extra}><span class="ic">${IC[ic]}</span><span><b>${t}</b><span>${s}</span></span><span class="go">Start</span></button>`;
   const pq=(Q&&!Q.done)?Q:loadQ();
   const banner=pq?`<div class="card resume"><div><b>Unfinished: ${esc(pq.label)}</b><span class="mut small">Question ${pq.i+1} of ${pq.list.length} · ${pq.ans.filter(a=>a.c!==null).length} answered</span></div><div class="row"><button class="btn pri" data-act="resume">Resume</button><button class="btn" data-act="discard">Discard</button></div></div>`:"";
-  return `${banner}<section class="hero"><div class="hl"><h1>Dragnet numerical trainer</h1><p class="lede">Days 1–8 of your masterclasses in one place: ${tot("lessons")} lessons, ${tot("tricks")} speed tricks, ${fixedCount} guide questions and ${genCount} question generators that never run dry.</p></div>
+  const exb=PQ?`<section class="card exban"><div><span class="small">${examDays()>0?`${examDays()} day${examDays()===1?"":"s"} to your Chevron test`:"Chevron test"}</span><h2>Rehearse the real thing</h2><p>Full timed simulation with real past questions: numerical, verbal and abstract, back to back.</p></div><div class="row"><button class="btn pri" data-act="sim">Start a simulation</button><button class="btn" data-act="nav" data-v="exam">Exam plan & guides</button></div></section>`:"";
+  return `${banner}${exb}<section class="hero"><div class="hl"><h1>Dragnet numerical trainer</h1><p class="lede">Days 1–8 of your masterclasses in one place: ${tot("lessons")} lessons, ${tot("tricks")} speed tricks, ${fixedCount} guide questions and ${genCount} question generators that never run dry.</p></div>
   <div class="route" aria-label="Eight-day study route">${DAYS.map(stn).join("")}</div></section>
   <section class="grid2 sec">
    <div class="card nextc"><span class="mut small">${S.ans?"Recommended next":"Start here"}</span><h2>Day ${rec}: ${esc(rd.title)}</h2><p class="mut">${S.days[rec]&&S.days[rec].a?`Your accuracy here is ${acc(S.days[rec])}% over ${S.days[rec].a} questions — the lowest-mastery day on your route.`:"You haven’t practised this day yet. Read the lessons, then take a 10-question practice set."}</p>
@@ -1120,15 +1135,18 @@ function startQuiz(mode,scope,opt={}){
   else if(scope==="mist"){list=S.mist.slice(0,15).map(m=>({...m.q,mid:m.id}));label="Redo mistakes"}
   else if(scope==="retry"){list=opt.list;label="Retry wrong answers"}
   else if(scope==="pq"||scope==="pqmix"){const sec=opt.sec||"verbal",nm=SEC[sec].name;list=pqList(sec,scope==="pq"?opt.t:null);label=scope==="pq"?`${nm} test ${opt.t} · ${mode==="exam"?"Live test":"Practice"}`:`Random ${nm.toLowerCase()} paper · ${mode==="exam"?"Live test":"Practice"}`}
+  else if(scope==="y23"){const Y=PQ.y2023,sec=opt.sec;list=sec==="verbal"?Y.verbal.qs.map(y23V):sec==="numerical"?Y.numerical.map(y23N):Y.abstract.map(y23O);label=`2023 paper · ${SEC[sec].name} · ${mode==="exam"?"Live test":"Practice"}`}
   else if(scope==="topic"){list=build(opt.day,10,"mix",opt.topic);label=`Day ${opt.day} · ${opt.topic}`}
   else{const day=+scope;list=build(day,+p.n,p.src);label=`Day ${day} · ${mode==="exam"?"Exam":mode==="timed"?"Timed":"Practice"}`}
   if(!list||!list.length){toast("No questions available for that selection yet.");return}
-  Q={mode,scope,label,list,i:0,ans:list.map(()=>({c:null,ok:null,secs:0,hint:false,to:false,flag:false,tag:null})),t0:Date.now(),qt0:Date.now(),per,total:list.length*60,xp:0,done:false,confirm:false,day:+scope||null,pq:scope==="pq"||scope==="pqmix",pqt:opt.t||null,pqsec:opt.sec||"verbal"};
+  Q={mode,scope,label,list,i:0,ans:list.map(()=>({c:null,ok:null,secs:0,hint:false,to:false,flag:false,tag:null})),t0:Date.now(),qt0:Date.now(),per,total:list.length*60,xp:0,done:false,confirm:false,day:+scope||null,pq:scope==="pq"||scope==="pqmix"||scope==="y23",pqt:opt.t||null,pqsec:opt.sec||"verbal"};
+  if(scope==="y23"&&opt.sec==="verbal")Q.total=17*60;
+  if(scope==="pq"&&opt.sec==="abstract")Q.total=Math.ceil(list.length*25/30)*60;
   V={...V,v:"quiz"};render();startTimer();
 }
 function record(q,a){
   const ok=a.ok;S.ans++;if(ok){S.cor++;S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;S.time+=a.secs;
-  if(q.pq){const P=pqS();P.sec=P.sec||{};const s=P.sec[q.pq]||(P.sec[q.pq]={a:0,c:0});s.a++;if(ok)s.c++;
+  if(q.pq){const P=pqS();P.sec=P.sec||{};const sk=q.sec||q.pq;const s=P.sec[sk]||(P.sec[sk]={a:0,c:0});s.a++;if(ok)s.c++;S.seen[q.id]=(S.seen[q.id]||0)+1;
     if(q.pq==="verbal"){const ty=P.types[KEYS[q.a]]||(P.types[KEYS[q.a]]={a:0,c:0});P.a++;ty.a++;if(ok){P.c++;ty.c++}}
     else{P.ntypes=P.ntypes||{};const ty=P.ntypes[q.topic]||(P.ntypes[q.topic]={a:0,c:0});ty.a++;if(ok)ty.c++}}
   else{const dd=S.days[q.day]||(S.days[q.day]={a:0,c:0,t:0});dd.a++;if(ok)dd.c++;dd.t+=a.secs;
@@ -1146,38 +1164,69 @@ function timeout(){const q=Q.list[Q.i],a=Q.ans[Q.i];if(a.c!==null)return;a.c=-1;
 function next(){if(Q.i<Q.list.length-1){Q.i++;Q.qt0=Date.now();render();window.scrollTo(0,0)}else finish()}
 function finish(){
   if(Q.done)return;
-  if(Q.mode==="exam"){const el=(Date.now()-Q.t0)/1000,per=el/Q.list.length;Q.list.forEach((q,k)=>{const a=Q.ans[k];a.secs=per;a.ok=a.c===q.a;if(a.c===null){a.c=-1}record(q,a)})}
+  if(Q.sections){const s=Q.sections[Q.sec];if(!Q.intro&&!s.used&&Q.secT0)s.used=Math.min(s.secs,(Date.now()-Q.secT0)/1000);Q.sections.forEach(s=>{const per=(s.used||0)/Math.max(1,s.to-s.from);for(let k=s.from;k<s.to;k++){const a=Q.ans[k],q=Q.list[k];a.secs=per;a.ok=a.c===q.a;if(a.c===null)a.c=-1;record(q,a)}})}
+  else if(Q.mode==="exam"){const el=(Date.now()-Q.t0)/1000,per=el/Q.list.length;Q.list.forEach((q,k)=>{const a=Q.ans[k];a.secs=per;a.ok=a.c===q.a;if(a.c===null){a.c=-1}record(q,a)})}
   Q.done=true;stopTimer();dropQ();
   const n=Q.list.length,c=Q.ans.filter(a=>a.ok).length,secs=Math.round((Date.now()-Q.t0)/1000),pct=Math.round(c/n*100);
   S.sessions.unshift({d:today(),l:Q.label,m:Q.mode,n,c,s:secs});S.sessions=S.sessions.slice(0,40);
-  if(Q.pq&&Q.mode==="exam"){const P=pqS(),k=Q.pqt?SEC[Q.pqsec||"verbal"].k+Q.pqt:SEC[Q.pqsec||"verbal"].k+"mix",r=P.tests[k]||(P.tests[k]={best:0,att:0,last:0});r.att++;r.last=pct;r.best=Math.max(r.best,pct)}
+  if(Q.sections){const R={d:today(),l:Q.label,c,n,pct,sec:Q.sections.map(s=>{let cc=0;for(let k=s.from;k<s.to;k++)if(Q.ans[k].ok)cc++;return {name:s.name,c:cc,n:s.to-s.from,used:Math.round(s.used||0),secs:s.secs}})};S.sims=[R].concat(S.sims||[]).slice(0,30);if(!S.bests.sim||pct>S.bests.sim)S.bests.sim=pct}
+  else if(Q.scope==="y23"&&Q.mode==="exam"){const P=pqS(),k="y"+Q.pqsec,r=P.tests[k]||(P.tests[k]={best:0,att:0,last:0});r.att++;r.last=pct;r.best=Math.max(r.best,pct)}
+  else if(Q.pq&&Q.mode==="exam"){const P=pqS(),k=Q.pqt?SEC[Q.pqsec||"verbal"].k+Q.pqt:SEC[Q.pqsec||"verbal"].k+"mix",r=P.tests[k]||(P.tests[k]={best:0,att:0,last:0});r.att++;r.last=pct;r.best=Math.max(r.best,pct)}
   const bk=Q.scope==="mock"?"mock":Q.scope==="all"?"speed":null;if(bk&&(!S.bests[bk]||pct>S.bests[bk]))S.bests[bk]=pct;
   const dmax=Math.max(0,...Object.values(S.dates).map(x=>x.a));S.bests.day=dmax;
   save();V={...V,v:"result"};render();window.scrollTo(0,0);
 }
 function startTimer(){stopTimer();timer=setInterval(()=>{if(V.v!=="quiz"||!Q||Q.done)return;const el=$("#tmr");if(!el)return;const now=Date.now();
+  if(Q.sections){const s=Q.sections[Q.sec];if(Q.intro){el.textContent=mmss(s.secs);el.classList.remove("warn");return}const left=s.secs-(now-Q.secT0)/1000;el.textContent=mmss(Math.max(0,left));el.classList.toggle("warn",left<60);if(left<=0)endSection(true);return}
   if(Q.mode==="exam"){const left=Q.total-(now-Q.t0)/1000;el.textContent=mmss(Math.max(0,left));el.classList.toggle("warn",left<60);if(left<=0)finish();return}
   const a=Q.ans[Q.i],e=(now-Q.qt0)/1000;if(a.c!==null){el.textContent=mmss(a.secs);el.classList.remove("warn");return}
   if(Q.mode==="timed"){const left=Q.per-e;el.textContent=mmss(Math.max(0,left));el.classList.toggle("warn",left<10);if(left<=0)timeout()}else el.textContent=mmss(e)},250)}
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 const mmss=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 
+/* ---------- exam simulator ---------- */
+const PRESETS={heard:{name:"What you heard · 63 questions",s:[["numerical",20,20],["verbal",20,20],["abstract",23,15]]},pack:{name:"Prep pack cover · 56 questions",s:[["numerical",20,20],["verbal",20,20],["abstract",16,10]]},reported:{name:"Candidate reports · 56 questions",s:[["numerical",20,17],["verbal",20,17],["abstract",16,16]]}};
+function simSection(sec,n,vs,as){
+  if(sec==="numerical")return seenSort(allOf("numerical"),q=>q.id).slice(0,n);
+  if(sec==="verbal"){const tf=seenSort(grpVerbal(),g=>g[0].id),Y=PQ.y2023.verbal,cp=seenSort(Y.passages.map((p,i)=>Y.qs.filter(q=>q.p===i).map(y23V)),g=>g[0].id);
+    const groups=vs==="tfcs"?tf:vs==="comp"?cp:[tf[0],cp[0],tf[1],cp[1],tf[2],tf[3],tf[4]].filter(Boolean);const out=[];for(const g of groups){if(out.length>=n)break;out.push(...g.slice(0,n-out.length))}return out}
+  const ser=seenSort(allOf("abstract"),q=>q.id);if(as==="series")return ser.slice(0,n);const k=Math.min(PQ.y2023.abstract.length,Math.round(n*0.25));return D.shuf(ser.slice(0,n-k).concat(seenSort(PQ.y2023.abstract.map(y23O),q=>q.id).slice(0,k)))}
+function startSim(pk,custom){
+  const p=S.prefs,P=custom||PRESETS[pk],list=[],sections=[];
+  P.s.forEach(([sec,n,min])=>{const qs=custom?custom.lists[sec]:simSection(sec,n,p.simv||"mix",p.sima||"mix");sections.push({sec,name:SECN[sec],from:list.length,to:list.length+qs.length,secs:min*60,used:0});list.push(...qs)});
+  Q={mode:"exam",scope:"sim",label:custom?custom.name:`Chevron simulation · ${P.name.split(" · ")[0]}`,list,i:0,ans:list.map(()=>({c:null,ok:null,secs:0,hint:false,to:false,flag:false,tag:null})),t0:Date.now(),qt0:Date.now(),per:60,total:0,xp:0,done:false,confirm:false,day:null,pq:true,pqt:null,pqsec:null,sim:custom?"y2023":pk,sections,sec:0,intro:true,secT0:null};
+  V={...V,v:"quiz"};render();startTimer();window.scrollTo(0,0);
+}
+function start2023(){const Y=PQ.y2023;startSim(null,{name:"2023 Dragnet paper · full",s:[["verbal",Y.verbal.qs.length,17],["numerical",Y.numerical.length,Y.numerical.length],["abstract",Y.abstract.length,Y.abstract.length]],lists:{verbal:Y.verbal.qs.map(y23V),numerical:Y.numerical.map(y23N),abstract:Y.abstract.map(y23O)}})}
+function endSection(auto){const s=Q.sections[Q.sec];s.used=Math.min(s.secs,(Date.now()-Q.secT0)/1000);Q.confirm=false;if(Q.sec>=Q.sections.length-1)return finish();Q.sec++;Q.intro=true;Q.i=Q.sections[Q.sec].from;saveQ();render();window.scrollTo(0,0);if(auto)toast("Time’s up — section submitted.")}
+const SECTIPS={numerical:"Read the question first, then find only the cells you need. Check units (thousands, millions, %) and the base year before dividing. Estimate, then eliminate options.",verbal:"Use only the passage. True = stated or follows directly. False = the passage contradicts it. Cannot Say = not settled. For comprehension questions, find the exact sentence the question points to.",abstract:"Track one element at a time across every frame: position, rotation, shading, count, shape. Each rule you find should cross out options. Odd-one-out: find what three figures share."};
+function vSimIntro(){const s=Q.sections[Q.sec],n=s.to-s.from,prev=Q.sections.slice(0,Q.sec);
+  return `<section class="quiz"><div class="qbar"><button class="btn" data-act="quit" style="min-height:40px">Quit</button><div class="qmeta"><b>${esc(Q.label)}</b><span>Section ${Q.sec+1} of ${Q.sections.length}</span></div><div class="tmr" id="tmr">${mmss(s.secs)}</div></div>
+  <div class="prog"><i style="width:${Math.round(s.from/Q.list.length*100)}%"></i></div>
+  <article class="card simintro"><span class="mut small">Section ${Q.sec+1} of ${Q.sections.length}</span><h1>${esc(s.name)}</h1><p class="big num">${n} questions · ${Math.round(s.secs/60)} minutes</p>
+  <p>${esc(SECTIPS[s.sec])}</p>
+  <ul class="small" style="padding-left:18px;line-height:1.7;margin:4px 0 14px"><li>The section clock starts when you tap Start and keeps running even if you leave the page.</li><li>You can move between questions inside this section and flag them.</li><li>Once the section ends you can’t come back to it.</li><li>No marks until the whole test is finished.</li></ul>
+  ${prev.length?`<p class="small mut">Done: ${prev.map(p=>{let a=0;for(let k=p.from;k<p.to;k++)if(Q.ans[k].c!==null&&Q.ans[k].c!==-1)a++;return `${esc(p.name)} — ${a}/${p.to-p.from} answered in ${mmss(p.used)}`}).join(" · ")}</p>`:""}
+  <button class="btn pri big" data-act="simgo">Start ${esc(s.name.toLowerCase())}</button></article></section>`}
+
 /* ---------- quiz view ---------- */
 function vQuiz(){
   try{Q.list.slice(Q.i+1,Q.i+3).forEach(x=>{const m=/src="([^"]+)"/.exec(x.q);if(m){const im=new Image();im.src=m[1]}})}catch(e){}
-  const q=Q.list[Q.i],a=Q.ans[Q.i],exam=Q.mode==="exam",n=Q.list.length,shown=a.c!==null&&!exam;
-  const done=Q.ans.filter(x=>x.c!==null).length,pct=Math.round((exam?done:Q.i+(a.c!==null?1:0))/n*100);
-  const opts=q.opts.map((o,k)=>{let cls="";if(exam&&a.c===k)cls="sel";if(shown){if(k===q.a)cls="right";else if(k===a.c)cls="wrong"}const mk=shown&&k===q.a?"Correct":shown&&k===a.c?"Your pick":"";return `<button class="opt ${cls}" data-act="opt" data-i="${k}" ${shown?"disabled":""}><span class="bub">${L5[k]}</span><span>${esc(o)}</span><span class="mk">${mk}</span></button>`}).join("");
+  if(Q.sections&&Q.intro)return vSimIntro();
+  const SX=Q.sections?Q.sections[Q.sec]:null,lo=SX?SX.from:0,hi=SX?SX.to:Q.list.length;
+  const q=Q.list[Q.i],a=Q.ans[Q.i],exam=Q.mode==="exam",n=hi-lo,shown=a.c!==null&&!exam;
+  const done=Q.ans.slice(lo,hi).filter(x=>x.c!==null).length,pct=Math.round((exam?done:Q.i+(a.c!==null?1:0))/n*100);
+  const opts=q.opts.map((o,k)=>{let cls="";if(exam&&a.c===k)cls="sel";if(shown){if(k===q.a)cls="right";else if(k===a.c)cls="wrong"}const lt=q.opts.every(x=>String(x).length<=1);const mk=shown&&k===q.a?(lt?"✓":"Correct"):shown&&k===a.c?(lt?"✗":"Your pick"):"";return lt?`<button class="opt ${cls}" data-act="opt" data-i="${k}" ${shown?"disabled":""} aria-label="Option ${esc(o)}"><span class="bub">${esc(o)}</span><span class="mk">${mk}</span></button>`:`<button class="opt ${cls}" data-act="opt" data-i="${k}" ${shown?"disabled":""}><span class="bub">${L5[k]}</span><span>${esc(o)}</span><span class="mk">${mk}</span></button>`}).join("");
   let fb="";
   if(shown){const ok=a.ok;fb=`<div class="fb ${ok?"ok":"no"}"><b>${a.to?"Time’s up.":ok?"Correct.":"Not quite."}</b>${ok?"":`<span>Answer: <strong>${L5[q.a]}. ${esc(q.opts[q.a])}</strong></span>`}<p style="white-space:pre-line">${esc(q.exp)}</p>${!ok?`<div class="why"><span>Why did you miss it?</span>${TAGS.map(t=>`<button class="${a.tag===t?"on":""}" data-act="tag" data-tag="${t}">${t}</button>`).join("")}</div>`:""}</div>`}
   const hint=!exam&&a.c===null?(a.hint?`<p class="hint"><b>Hint:</b> ${esc(q.hint||D.HINTS[q.topic]||"Decode the question first: what quantity, which figures, which base?")}</p>`:`<div><button class="ghost" data-act="hint">Show a hint (halves the XP)</button></div>`):"";
-  const pal=exam?`<div class="pal">${Q.list.map((_,k)=>`<button class="${k===Q.i?"cur ":""}${Q.ans[k].c!==null?"done ":""}${Q.ans[k].flag?"flag":""}" data-act="jump" data-i="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("")}</div>`:"";
-  const unans=Q.ans.filter(x=>x.c===null).length;
-  const foot=exam?`<div class="qfoot"><button class="btn" data-act="prev" ${Q.i===0?"disabled":""}>Previous</button><button class="btn" data-act="flag">${a.flag?"Unflag":"Flag"}</button><span class="sp"></span>${Q.i<n-1?`<button class="btn dk" data-act="nextq">Next</button>`:""}<button class="btn pri" data-act="submit">${Q.confirm?`Submit with ${unans} blank?`:"Submit"}</button></div>`
+  const pal=exam?`<div class="pal">${Q.list.slice(lo,hi).map((_,j)=>{const k=lo+j;return `<button class="${k===Q.i?"cur ":""}${Q.ans[k].c!==null?"done ":""}${Q.ans[k].flag?"flag":""}" data-act="jump" data-i="${k}" aria-label="Question ${j+1}">${j+1}</button>`}).join("")}</div>`:"";
+  const unans=Q.ans.slice(lo,hi).filter(x=>x.c===null).length;
+  const foot=exam?`<div class="qfoot"><button class="btn" data-act="prev" ${Q.i===lo?"disabled":""}>Previous</button><button class="btn" data-act="flag">${a.flag?"Unflag":"Flag"}</button><span class="sp"></span>${Q.i<hi-1?`<button class="btn dk" data-act="nextq">Next</button>`:""}<button class="btn pri" data-act="submit">${Q.confirm?`${SX?"Finish section":"Submit"} with ${unans} blank?`:SX?(Q.sec<Q.sections.length-1?"Finish section":"Finish test"):"Submit"}</button></div>`
    :shown?`<div class="qfoot"><span class="mut small">${a.ok?`+${a.hint?5:10}${a.secs<30?" +5 speed":""} XP · `:""}${Math.round(a.secs)}s</span><span class="sp"></span><button class="btn pri" data-act="nextq">${Q.i<n-1?"Next question":"See results"}</button></div>`:"";
-  return `<section class="quiz"><div class="qbar"><button class="btn" data-act="quit" style="min-height:40px">Quit</button><div class="qmeta"><b>${esc(Q.label)}</b><span>Question ${Q.i+1} of ${n}${Q.mode==="practice"?` · streak ${S.streak}`:""}</span></div><div class="tmr" id="tmr">${exam?mmss(Q.total):Q.mode==="timed"?"1:00":"0:00"}</div></div>
+  return `<section class="quiz"><div class="qbar"><button class="btn" data-act="quit" style="min-height:40px">Quit</button><div class="qmeta"><b>${esc(Q.label)}</b><span>${SX?`${esc(SX.name)} · `:""}Question ${Q.i-lo+1} of ${n}${Q.mode==="practice"?` · streak ${S.streak}`:""}</span></div><div class="tmr" id="tmr">${exam?mmss(Q.total):Q.mode==="timed"?"1:00":"0:00"}</div></div>
   <div class="prog"><i style="width:${pct}%"></i></div>${pal}
-  <article class="card qcard"><div class="qtop"><span class="tag">${q.pq?`${q.pq==="numerical"?"Numerical":"Verbal"} · Test ${q.t}`:`Day ${q.day} · ${esc(q.topic)}`}</span><span class="src">${esc(q.src)}${q.mid?" · from your mistakes":""}</span></div>${q.data?fig(q.data):""}<div class="qt">${q.q}</div><div class="opts">${opts}</div>${hint}${fb}</article>${foot}
+  <article class="card qcard"><div class="qtop"><span class="tag">${q.pq?`${KIND[q.pq]||"Past question"}${q.t===2023?" · 2023 paper":` · Test ${q.t}`}`:`Day ${q.day} · ${esc(q.topic)}`}</span><span class="src">${esc(q.src)}${q.mid?" · from your mistakes":""}</span></div>${q.data?fig(q.data):""}<div class="qt">${q.q}</div><div class="opts${q.opts.every(x=>String(x).length<=1)?" lt":""}">${opts}</div>${hint}${fb}</article>${foot}
   <p class="kbd">Keys: A–${L5[q.opts.length-1]} or 1–${q.opts.length} to answer${exam?", ← → to move":", Enter for next, H for a hint"}.</p></section>`;
 }
 
@@ -1190,10 +1239,14 @@ function vResult(){
   const wrong=Q.list.filter((q,k)=>!Q.ans[k].ok);
   const rev=Q.list.map((q,k)=>{const a=Q.ans[k];return `<div class="rv"><span class="st ${a.ok?"ok":"no"}">${k+1}. ${a.ok?"Correct":a.to?"Timed out":a.c===-1?"Not answered":"Wrong"} · ${Math.round(a.secs)}s</span><div class="q">${q.rq||q.q}</div>${q.data?`<p class="small mut">Uses: ${esc(q.data.title)}</p>`:""}<p class="a">${a.c>=0&&!a.ok?`Your answer: ${L5[a.c]}. ${esc(q.opts[a.c])} · `:""}Correct: <b>${L5[q.a]}. ${esc(q.opts[q.a])}</b></p><p class="e" style="white-space:pre-line">${esc(q.exp)}</p></div>`}).join("");
   Q.retry=wrong;
-  return `<section class="res"><div class="card rtop"><span class="ring" style="--m:${pct}"><b>${c}/${n}</b></span><div><span class="mut small">${esc(Q.label)}</span><h1>${v[0]}</h1><p>${pct}% correct · ${avg}s average per question · +${Q.xp} XP. ${v[1]}</p><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">Retry the ${wrong.length} wrong</button>`:""}<button class="btn dk" data-act="again">${Q.pq?(Q.pqt?"Retake this test":"New random paper"):"New set, same mode"}</button><button class="btn" data-act="${Q.day?"day":"nav"}" data-d="${Q.day||""}" data-v="${Q.pq?"pq":"home"}">${Q.day?`Back to Day ${Q.day}`:Q.pq?"Past questions":"Home"}</button></div></div></div>
-  <div class="card"><div class="hdr"><h2>${Q.pq?"By correct answer":"By topic"}</h2><span class="mut small">weakest first</span></div>${rows}</div>
+  return `<section class="res"><div class="card rtop"><span class="ring" style="--m:${pct}"><b>${c}/${n}</b></span><div><span class="mut small">${esc(Q.label)}</span><h1>${v[0]}</h1><p>${pct}% correct · ${avg}s average per question · +${Q.xp} XP. ${v[1]}</p><div class="row">${wrong.length?`<button class="btn pri" data-act="retry">Retry the ${wrong.length} wrong</button>`:""}<button class="btn dk" data-act="again">${Q.sections?"New simulation":Q.pq?(Q.pqt||Q.scope==="y23"?"Retake this test":"New random paper"):"New set, same mode"}</button><button class="btn" data-act="${Q.day?"day":"nav"}" data-d="${Q.day||""}" data-v="${Q.sections?"exam":Q.pq?"pq":"home"}">${Q.day?`Back to Day ${Q.day}`:Q.sections?"Exam page":Q.pq?"Past questions":"Home"}</button></div></div></div>
+  ${Q.sections?`<div class="card"><div class="hdr"><h2>By section</h2><span class="mut small">time used of time allowed</span></div>${Q.sections.map(s=>{let cc=0,bl=0;for(let k=s.from;k<s.to;k++){if(Q.ans[k].ok)cc++;if(Q.ans[k].c===-1)bl++}const nn=s.to-s.from,p=Math.round(cc/nn*100);return `<div class="trow"><span>${esc(s.name)}</span><div class="trk"><i class="${p<60?"lo":p>=80?"hi":""}" style="width:${Math.max(3,p)}%"></i></div><b>${cc}/${nn} · ${p}% · ${mmss(s.used||0)}/${mmss(s.secs)}${bl?` · ${bl} blank`:""}</b></div>`}).join("")}<p class="small mut" style="margin-top:10px">${simAdvice()}</p></div>`:""}
+  <div class="card"><div class="hdr"><h2>${Q.pq&&!Q.sections&&Q.pqsec==="verbal"&&Q.scope!=="y23"?"By correct answer":"By topic"}</h2><span class="mut small">weakest first</span></div>${rows}</div>
   <div class="card"><div class="hdr"><h2>Review every answer</h2></div>${rev}</div></section>`;
 }
+
+function simAdvice(){const r=Q.sections.map(s=>{let cc=0;for(let k=s.from;k<s.to;k++)if(Q.ans[k].ok)cc++;return {s,p:cc/(s.to-s.from),blank:Q.ans.slice(s.from,s.to).filter(a=>a.c===-1).length}});const worst=r.slice().sort((a,b)=>a.p-b.p)[0];const rushed=r.filter(x=>x.blank>0);
+  let t=`Weakest section: ${worst.s.name} (${Math.round(worst.p*100)}%). Drill it in Past questions before your next simulation.`;if(rushed.length)t+=` You left blanks in ${rushed.map(x=>x.s.name.toLowerCase()).join(" and ")} — with no negative marking stated in the pack, guess rather than leave anything empty.`;return t}
 
 /* ---------- flashcards ---------- */
 function deck(d){const out=[];DAYS.forEach(day=>{if(d!=="all"&&day.n!==+d)return;day.lessons.forEach((l,i)=>{out.push({id:`${day.n}L${i}`,day:day.n,k:"Rule",f:l[0],b:`${l[1]} Faster: ${l[3]}`});out.push({id:`${day.n}Y${i}`,day:day.n,k:"Quick check",f:l[4],b:l[5]})});day.tricks.forEach((t,i)=>out.push({id:`${day.n}T${i}`,day:day.n,k:"Speed trick",f:t[0],b:t[1]}))});return out}
@@ -1211,29 +1264,122 @@ function openDeckSilent(d){const list=deck(d).map(c=>[(S.cards[c.id]||0)+Math.ra
 function cardMove(ok){const c=CD.list[CD.i];S.cards[c.id]=ok?Math.min(5,(S.cards[c.id]||0)+1):0;save();CD.flip=false;CD.i++;if(CD.i>=CD.list.length){openDeckSilent(CD.d);toast("Deck complete — reshuffled with weakest cards first.")}render()}
 
 /* ---------- past questions ---------- */
-const SEC={verbal:{name:"Verbal",k:"v"},numerical:{name:"Numerical",k:"n"}};
-function pqQ(T,q){const p=T.passages[q.p];return {id:`pqv${T.t}-${q.n}`,day:0,pq:"verbal",t:T.t,n:q.n,topic:`“${KEYS[q.a]}” statements`,src:`Prep pack · Verbal test ${T.t} · Q${q.n}`,q:`<div class="psg">${esc(p)}</div><p class="stmt">${esc(q.s)}</p>`,rq:`<p class="stmt" style="font-size:16px">${esc(q.s)}</p>`,opts:KEYS.slice(),a:q.a,exp:(q.e||"")+(q.d?` — ${q.d}`:""),hint:"Use only the passage. True: it says so or it follows directly. False: the passage contradicts it. Cannot Say: the passage doesn’t settle it.",ns:true}}
-function pqN(T,q){const im=`<img class="pqimg" src="pq/img/${esc(q.img)}" alt="Chart or table for this question" data-act="zoom"><span class="zoomhint">Tap the chart to enlarge</span>`;return {id:`pqn${T.t}-${q.n}`,day:0,pq:"numerical",t:T.t,n:q.n,topic:q.k,src:`Prep pack · Numerical test ${T.t} · Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:`${im}<p class="stmt" style="font-size:16px">${esc(q.q)}</p>`,opts:q.o.slice(),a:q.a,exp:q.e||"",hint:"Find the exact row, column and year first, check the units, then estimate before you calculate.",ns:true}}
+const SEC={verbal:{name:"Verbal",k:"v"},numerical:{name:"Numerical",k:"n"},abstract:{name:"Abstract",k:"a"}};
+const SECN={verbal:"Verbal reasoning",numerical:"Numerical reasoning",abstract:"Abstract reasoning"};
+const KIND={verbal:"Verbal",comp:"Verbal",numerical:"Numerical",y23n:"Numerical",abstract:"Abstract",odd:"Abstract"};
+const ABC=[["Movement & position",/\bmov|\bplace|position|clockwise|anticlockwise|counterclockwise|corner/i],["Rotation",/rotat|turn|degree|˚|°/i],["Shading & colour",/shad|colou?r|black|white|fill/i],["Counting",/number|increase|decrease|one more|one less|total/i],["Alternation",/alternat|switch/i],["Shape change",/sides|edges|becomes|triangle|square|circle|pentagon|hexagon/i]];
+const abCat=e=>{for(const [n,rx] of ABC)if(rx.test(e||""))return n;return "Other patterns"};
+const seenSort=(arr,key)=>arr.map(x=>[(S.seen[key(x)]||0)+Math.random()*0.9,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function pqA(T,q){const im=`<img class="pqimg ab" src="pq/aimg/${esc(q.img)}" alt="Figure sequence with answer options A to E" data-act="zoom"><span class="zoomhint">Tap the figure to enlarge</span>`;return {id:`pqa${T.t}-${q.n}`,day:0,pq:"abstract",sec:"abstract",t:T.t,n:q.n,topic:abCat(q.e),src:`Prep pack · Abstract test ${T.t} · Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:im,opts:["A","B","C","D","E"],a:q.a,exp:q.e||"No rule given in the pack.",hint:"Track one element at a time across every frame: position, rotation, shading, count, shape. Use each rule you find to cross out options.",ns:true}}
+function y23V(q){const Y=PQ.y2023.verbal;return {id:`y23v-${q.n}`,day:0,pq:"comp",sec:"verbal",t:2023,n:q.n,topic:"Comprehension (2023 style)",src:`2023 Dragnet paper · Verbal Q${q.n}`,q:`<div class="psg">${esc(Y.passages[q.p])}</div><p class="stmt">${esc(q.q)}</p>`,rq:`<p class="stmt" style="font-size:16px">${esc(q.q)}</p>`,opts:q.o.slice(),a:q.a,exp:q.e,hint:"Find the exact sentence the question points to. For word-meaning questions, put each option into the sentence and pick the one that keeps its sense.",ns:true}}
+function y23N(q){const im=`<img class="pqimg" src="pq/yimg/${esc(q.img)}" alt="Chart or table for this question" data-act="zoom"><span class="zoomhint">Tap the chart to enlarge</span>`;return {id:`y23n-${q.n}`,day:0,pq:"y23n",sec:"numerical",t:2023,n:q.n,topic:"2023 paper data",src:`2023 Dragnet paper · Numerical Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:`${im}<p class="stmt" style="font-size:16px">${esc(q.q)}</p>`,opts:q.o.slice(),a:q.a,exp:q.e,hint:"Find the exact row and column first, then check which value is the base.",ns:true}}
+function y23O(q){const im=`<img class="pqimg odd" src="pq/yimg/${esc(q.img)}" alt="Four figures A to D" data-act="zoom"><span class="zoomhint">Tap the figures to enlarge</span>`;return {id:`y23a-${q.n}`,day:0,pq:"odd",sec:"abstract",t:2023,n:q.n,topic:"Odd one out (2023 style)",src:`2023 Dragnet paper · Abstract Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:im,opts:q.o.slice(),a:q.a,exp:q.e,hint:"Find what three figures share — count, symmetry, touching, direction, inside or outside — then spot the one that breaks it.",ns:true}}
+const grpVerbal=()=>{const g=[];PQ.verbal.forEach(T=>T.passages.forEach((p,i)=>{const qs=T.qs.filter(q=>q.p===i);if(qs.length)g.push(qs.map(q=>pqQ(T,q)))}));return g};
+const allOf=(sec)=>{const out=[];const L=PQ[sec];L.forEach(T=>T.qs.forEach(q=>out.push(sec==="numerical"?pqN(T,q):pqA(T,q))));return out};
+function pqQ(T,q){const p=T.passages[q.p];return {id:`pqv${T.t}-${q.n}`,day:0,pq:"verbal",sec:"verbal",t:T.t,n:q.n,topic:`“${KEYS[q.a]}” statements`,src:`Prep pack · Verbal test ${T.t} · Q${q.n}`,q:`<div class="psg">${esc(p)}</div><p class="stmt">${esc(q.s)}</p>`,rq:`<p class="stmt" style="font-size:16px">${esc(q.s)}</p>`,opts:KEYS.slice(),a:q.a,exp:(q.e||"")+(q.d?` — ${q.d}`:""),hint:"Use only the passage. True: it says so or it follows directly. False: the passage contradicts it. Cannot Say: the passage doesn’t settle it.",ns:true}}
+function pqN(T,q){const im=`<img class="pqimg" src="pq/img/${esc(q.img)}" alt="Chart or table for this question" data-act="zoom"><span class="zoomhint">Tap the chart to enlarge</span>`;return {id:`pqn${T.t}-${q.n}`,day:0,pq:"numerical",sec:"numerical",t:T.t,n:q.n,topic:q.k,src:`Prep pack · Numerical test ${T.t} · Q${q.n}`,q:`${im}<p class="stmt">${esc(q.q)}</p>`,rq:`${im}<p class="stmt" style="font-size:16px">${esc(q.q)}</p>`,opts:q.o.slice(),a:q.a,exp:q.e||"",hint:"Find the exact row, column and year first, check the units, then estimate before you calculate.",ns:true}}
 function pqList(sec,t){
-  if(sec==="numerical"){const N=PQ.numerical;if(t)return N[t-1].qs.map(q=>pqN(N[t-1],q));const all=[];N.forEach(T=>T.qs.forEach(q=>all.push(pqN(T,q))));return D.shuf(all).slice(0,20)}
+  if(sec==="numerical"||sec==="abstract"){const L=PQ[sec];if(t)return L[t-1].qs.map(q=>sec==="numerical"?pqN(L[t-1],q):pqA(L[t-1],q));return seenSort(allOf(sec),q=>q.id).slice(0,20)}
   const V0=PQ.verbal;if(t)return V0[t-1].qs.map(q=>pqQ(V0[t-1],q));
-  const groups=[];V0.forEach(T=>T.passages.forEach((p,i)=>{const qs=T.qs.filter(q=>q.p===i);if(qs.length)groups.push(qs.map(q=>pqQ(T,q)))}));
-  const out=[];D.shuf(groups).forEach(g=>{if(out.length<20)out.push(...g.slice(0,20-out.length))});return out}
+  const out=[];seenSort(grpVerbal(),g=>g[0].id).forEach(g=>{if(out.length<20)out.push(...g.slice(0,20-out.length))});return out}
 function vPQ(){
   if(!PQ)return `<div class="card"><h2>Past questions</h2><p class="mut">Loading…</p></div>`;
-  const sec=V.pqsec&&PQ[V.pqsec]?V.pqsec:"verbal",P=pqS(),k=SEC[sec].k,tests=PQ[sec],sc=(P.sec&&P.sec[sec])||{a:0,c:0};
-  const done=tests.filter(T=>P.tests[k+T.t]).length,bests=tests.map(T=>P.tests[k+T.t]).filter(Boolean).map(r=>r.best),avg=bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):null,total=tests.reduce((a,T)=>a+T.qs.length,0);
+  const sec=V.pqsec&&(PQ[V.pqsec]||V.pqsec==="y2023")?V.pqsec:"verbal",P=pqS();
+  const tabs=`<div class="tabs" style="margin-top:0">${["verbal","numerical","abstract"].map(s=>`<button class="${s===sec?"on":""}" data-act="pqsec" data-sec="${s}">${SEC[s].name}<small>${PQ[s].length} tests</small></button>`).join("")}<button class="${sec==="y2023"?"on":""}" data-act="pqsec" data-sec="y2023">2023 paper<small>48 Q</small></button></div>`;
   const bar=(lab,x)=>{const p=x&&x.a?Math.round(x.c/x.a*100):null;return `<div class="trow"><span>${esc(lab)}</span><div class="trk"><i class="${p===null?"":p<60?"lo":p>=80?"hi":""}" style="width:${p===null?0:Math.max(3,p)}%"></i></div><b>${p===null?"—":`${p}% · ${x.a}`}</b></div>`};
-  const split=sec==="verbal"?KEYS.map(x=>bar(`Key is “${x}”`,P.types[x])).join(""):["Totals & look-ups","Percentages & change","Averages","Ratios","Currency conversion","Statements & rules"].map(x=>bar(x,(P.ntypes||{})[x])).join("");
-  const card=T=>{const r=P.tests[k+T.t],n=T.qs.length;return `<article class="card dcard"><div class="top2"><span class="ring" style="--m:${r?r.best:0}"><b>${T.t}</b></span><div><h3>${SEC[sec].name} test ${T.t}</h3><span class="small mut">${n} questions${sec==="verbal"?` · ${T.passages.length} passages`:""}${sec==="verbal"&&n<20?" · the pack is missing part of this test":""}</span></div></div><p class="small mut">${r?`Best ${r.best}% · last ${r.last}% · ${r.att} attempt${r.att===1?"":"s"}`:"Not attempted"}</p><div class="row"><button class="btn dk" data-act="start" data-mode="exam" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Live test · ${n} min</button><button class="btn" data-act="start" data-mode="practice" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Practice</button></div></article>`};
-  const how=sec==="verbal"?"Read each passage and decide True, False or Cannot Say using the passage alone.":"Each question comes with its chart or table, exactly as in the pack. Work without a calculator — the pack says calculators usually aren’t allowed.";
-  return `<section class="dhead"><div><div class="dnum">From your Dragnet prep pack</div><h1>Past questions</h1><div class="chips"><span>Verbal: ${PQ.verbal.reduce((a,T)=>a+T.qs.length,0)} in ${PQ.verbal.length} tests</span>${PQ.numerical?`<span>Numerical: ${PQ.numerical.reduce((a,T)=>a+T.qs.length,0)} in ${PQ.numerical.length} tests</span>`:""}<span>Abstract: coming next</span></div></div>
-  <div class="dstat"><span class="ring" style="--m:${avg||0}"><b>${avg===null?"—":avg+"%"}</b></span><p><b>${SEC[sec].name} live tests</b><br>${done} of ${tests.length} taken<br>${sc.a} answered<br>${sc.a?Math.round(sc.c/sc.a*100)+"% correct":"No attempts yet"}</p></div></section>
-  <div class="tabs" style="margin-top:0">${Object.keys(SEC).filter(s=>PQ[s]).map(s=>`<button class="${s===sec?"on":""}" data-act="pqsec" data-sec="${s}">${SEC[s].name}<small>${PQ[s].length} tests</small></button>`).join("")}<button disabled style="opacity:.5">Abstract<small>soon</small></button></div>
-  <section class="grid2"><div class="card"><h2>How the live test works</h2><p class="mut" style="margin:8px 0 12px">One minute per question, the pack’s pace. ${how}</p><ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>The clock runs for the whole test and submits automatically at zero.</li><li>Move freely between questions, change answers and flag ones to revisit.</li><li>No marks or explanations until you submit. Then you get the pack’s worked solution for every question.</li><li>Equal marks and no negative marking, as the pack states. Your real invite’s rules take priority.</li></ul><div class="row" style="margin-top:14px"><button class="btn pri" data-act="start" data-mode="exam" data-scope="pqmix" data-sec="${sec}">Random 20-question ${SEC[sec].name.toLowerCase()} paper</button></div></div>
-  <div class="card"><h2>Where your marks go</h2><p class="mut small" style="margin:6px 0 10px">${sec==="verbal"?"Accuracy split by the correct answer. A low “Cannot Say” score usually means you’re filling gaps with outside knowledge.":"Accuracy by question type (sorted roughly from the wording)."}</p>${split}</div></section>
+  const tot=s=>PQ[s].reduce((a,T)=>a+T.qs.length,0);
+  const head=`<section class="dhead"><div><div class="dnum">From your Dragnet prep pack and the 2023 paper</div><h1>Past questions</h1><div class="chips"><span>Verbal: ${tot("verbal")}</span><span>Numerical: ${tot("numerical")}</span><span>Abstract: ${tot("abstract")}</span><span>2023 paper: 48</span></div></div>
+  <div class="dstat"><span class="ring" style="--m:${P.a?0:0}"><b>${Object.values(P.sec||{}).reduce((a,x)=>a+x.a,0)}</b></span><p><b>Answered so far</b><br>${["verbal","numerical","abstract"].map(s=>{const x=(P.sec||{})[s];return `${SEC[s].name}: ${x&&x.a?Math.round(x.c/x.a*100)+"%":"—"}`}).join("<br>")}</p></div></section>`;
+  if(sec==="y2023"){const Y=PQ.y2023;const c=(s,lab,n,min,sub)=>`<article class="card dcard"><div class="top2"><span class="ring" style="--m:${(P.tests["y"+s]||{}).best||0}"><b>${n}</b></span><div><h3>${lab}</h3><span class="small mut">${sub}</span></div></div><p class="small mut">${P.tests["y"+s]?`Best ${P.tests["y"+s].best}% · ${P.tests["y"+s].att} attempt${P.tests["y"+s].att===1?"":"s"}`:"Not attempted"}</p><div class="row"><button class="btn dk" data-act="start" data-mode="exam" data-scope="y23" data-sec="${s}">Live test · ${min} min</button><button class="btn" data-act="start" data-mode="practice" data-scope="y23" data-sec="${s}">Practice</button></div></article>`;
+    return head+tabs+`<section class="grid2"><div class="card"><h2>The 2023 Dragnet paper</h2><p class="mut" style="margin:8px 0 12px">A different style from the big pack, so practise both. Verbal is comprehension multiple choice (not True/False/Cannot Say), and abstract is “pick the odd one out”. The paper states 17 minutes for verbal; the other sections give one minute per question.</p><button class="btn pri" data-act="y23full">Sit the full 2023 paper (3 sections, 45 min)</button></div>
+    <div class="card"><h2>What I left out, and why</h2><ul class="small" style="margin:6px 0 0;padding-left:18px;line-height:1.7"><li>Numerical Q1–5: the fruit chart is an unreadable photo, and the paper itself marks them “insufficient information”.</li><li>Numerical Q14 and Q16: the paper says the right answer isn’t among the options.</li><li>Numerical Q15: a repeat of Q13.</li><li>Numerical Q6: the paper’s key is wrong (it divides by the wrong base). It’s scored at the correct 12%, with a note.</li><li>Four verbal keys and one abstract key are debatable; each has a note in the review.</li></ul></div></section>
+    <h2 style="margin:22px 0 12px">Sections</h2><div class="dlist">${c("verbal","Verbal · comprehension",Y.verbal.qs.length,17,`${Y.verbal.passages.length} passages, 4–5 questions each`)}${c("numerical","Numerical",Y.numerical.length,Y.numerical.length,"Tables, a pie chart and a bar chart")}${c("abstract","Abstract · odd one out",Y.abstract.length,Y.abstract.length,"Four figures; one breaks the rule")}</div>`}
+  const k=SEC[sec].k,tests=PQ[sec],sc=(P.sec&&P.sec[sec])||{a:0,c:0};
+  const split=sec==="verbal"?KEYS.map(x=>bar(`Key is “${x}”`,P.types[x])).join(""):sec==="numerical"?["Totals & look-ups","Percentages & change","Averages","Ratios","Currency conversion","Statements & rules"].map(x=>bar(x,(P.ntypes||{})[x])).join(""):ABC.map(a=>a[0]).concat(["Other patterns"]).map(x=>bar(x,(P.ntypes||{})[x])).join("");
+  const card=T=>{const r=P.tests[k+T.t],n=T.qs.length;const min=sec==="abstract"?Math.ceil(n*25/30):n;return `<article class="card dcard"><div class="top2"><span class="ring" style="--m:${r?r.best:0}"><b>${T.t}</b></span><div><h3>${SEC[sec].name} test ${T.t}</h3><span class="small mut">${n} questions${sec==="verbal"?` · ${T.passages.length} passages`:""}${sec==="verbal"&&n<20?" · the pack is missing part of this test":""}</span></div></div><p class="small mut">${r?`Best ${r.best}% · last ${r.last}% · ${r.att} attempt${r.att===1?"":"s"}`:"Not attempted"}</p><div class="row"><button class="btn dk" data-act="start" data-mode="exam" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Live test · ${min} min</button><button class="btn" data-act="start" data-mode="practice" data-scope="pq" data-sec="${sec}" data-t="${T.t}">Practice</button></div></article>`};
+  const how={verbal:"Read each passage and decide True, False or Cannot Say using the passage alone.",numerical:"Each question comes with its chart or table, exactly as in the pack. Work without a calculator unless your invite allows one.",abstract:"Each figure shows five frames in sequence and five options. Find the rules, then pick what comes next (Test 5: what replaces the question mark). The pack’s answer highlights have been removed from the figures."}[sec];
+  const pace={verbal:"one minute per question",numerical:"one minute per question",abstract:"the pack’s pace: 30 questions in 25 minutes"}[sec];
+  return head+tabs+`<section class="grid2"><div class="card"><h2>How the live test works</h2><p class="mut" style="margin:8px 0 12px">Timed at ${pace}. ${how}</p><ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>The clock runs for the whole test and submits automatically at zero.</li><li>Move freely between questions, change answers and flag ones to revisit.</li><li>No marks or explanations until you submit. Then you get the pack’s worked solution for every question.</li></ul><div class="row" style="margin-top:14px"><button class="btn pri" data-act="start" data-mode="exam" data-scope="pqmix" data-sec="${sec}">Random 20-question ${SEC[sec].name.toLowerCase()} paper</button></div></div>
+  <div class="card"><h2>Where your marks go</h2><p class="mut small" style="margin:6px 0 10px">${sec==="verbal"?"Accuracy split by the correct answer. A low “Cannot Say” score usually means you’re filling gaps with outside knowledge.":sec==="numerical"?"Accuracy by question type (sorted roughly from the wording).":"Accuracy by the main rule type in each question (from the pack’s explanations)."}</p>${split}</div></section>
   <h2 style="margin:22px 0 12px">${SEC[sec].name} tests</h2><div class="dlist">${tests.map(card).join("")}</div>
-  ${sec==="verbal"?`<p class="small mut" style="margin-top:16px">Four answers in the pack are debatable (Test 5 Q4, Test 8 Q1, Q6 and Q13). They’re scored by the pack’s key, and the review explains the issue.</p>`:`<p class="small mut" style="margin-top:16px">Tests 2–11 have 30 questions although the pack’s instructions say 20; each live test gives one minute per question.</p>`}`;
+  ${sec==="verbal"?`<p class="small mut" style="margin-top:16px">Four answers in the pack are debatable (Test 5 Q4, Test 8 Q1, Q6 and Q13). They’re scored by the pack’s key, and the review explains the issue.</p>`:sec==="numerical"?`<p class="small mut" style="margin-top:16px">Tests 2–11 have 30 questions although the pack’s instructions say 20; each live test gives one minute per question.</p>`:`<p class="small mut" style="margin-top:16px">Tests 10 and 11 have 22 questions in the pack. Page 602 (Test 4 Q13) has two bold answers in the pack; the rules give E.</p>`}`;
+}
+
+/* ---------- exam prep ---------- */
+const GUIDE={
+plan:{t:"Your plan to Saturday",items:[
+["Wednesday (today)","Sit one full simulation cold (“What you heard”, 63 questions). Review every wrong answer and tap a reason. Then read the Abstract method and do two abstract tests in Practice mode."],
+["Thursday","Two numerical live tests (30 questions each) and review. Two True/False/Cannot Say verbal tests. The 2023 verbal comprehension section once. Abstract: one live test."],
+["Friday","Second full simulation in the morning, same time of day as your real test if you know it. Drill only your weakest section after it. Light evening: flashcards and the speed sheet. Sleep early."],
+["Saturday morning","No new material. 10 minutes warming up: one abstract and one numerical question in Practice mode, then the cheat sheet. Check the invite again: start time, link, ID, whether a calculator is allowed."],
+["Before you start","Stable internet, charged laptop, quiet room, scratch paper and pen. Close other tabs. Read each section’s instructions on screen — they override everything here."],
+["During the test","Pace yourself with the checkpoints in “Format & timing”. Never leave a blank unless the instructions say there’s negative marking. Flag and move on after about a minute."]]},
+verbal:{t:"Verbal: the method",items:[
+["Two formats — expect either","The big pack uses True / False / Cannot Say statements. The 2023 paper used comprehension multiple choice (main idea, word meaning, “which is true”, figures of speech). Practise both."],
+["True / False / Cannot Say","True: the passage states it, or it follows with certainty. False: the passage states something that contradicts it. Cannot Say: the passage doesn’t settle it either way. Never use outside knowledge."],
+["Cannot Say is common","In your pack, 80 of the 190 statements are Cannot Say (42%), 63 are True and 47 are False. If a statement adds a detail the passage never gives, it is usually Cannot Say, not False."],
+["Read the statement first","Then hunt for the one or two sentences it is about. You rarely need the whole passage for one statement."],
+["Flip words","not, never, only, all, none, reject, unless, without. Missing one flips True into False."],
+["Qualifier trap","some / most / all, may / will, usually / always. “Some employees” in the passage does not support “employees” in general — that’s Cannot Say."],
+["Cause vs co-existence","Two things appearing together, or one following the other, does not mean one causes the other unless the passage says so."],
+["Synonyms before Cannot Say","Tests swap a broad word for a specific example (personnel ↔ those who make and distribute it). Check for a paraphrase before ruling a statement out."],
+["Comprehension MCQ (2023 style)","Read the questions before the passage. Word-meaning: put each option into the sentence and keep the one that preserves the meaning. “Which is NOT true”: check every option. Main idea / emphasis: choose the option that covers the whole passage, not one paragraph."],
+["Figures of speech","Personification: human action given to a thing (“the light air told me”). Metaphor: direct comparison without like/as. Simile: with like/as. Alliteration: repeated starting sounds. Oxymoron: contradictory pair (“deafening silence”). Hyperbole: deliberate exaggeration."],
+["Pace","20 questions in 17–20 minutes: about a minute each. Give a passage roughly 90 seconds of reading, then 45 seconds per question."]]},
+abstract:{t:"Abstract: the method",items:[
+["What the pack tests","314 questions. 154 combine three rules, 122 combine two. Rule types seen: movement/position 73% of questions, shape change 55%, shading 54%, alternation 49%, counting 34%, rotation 32%. Reflection and size changes are rare."],
+["Eliminate, don’t predict","Find one rule, cross out every option that breaks it, then find the next rule. Two rules usually leave one option standing — you rarely need to picture the answer in full."],
+["The checklist","Count → shape type → position → direction → rotation → shading → size → lines/intersections → movement → overlap. Check each one separately across all frames."],
+["Track one element","Follow a single object (the black dot, the arrow, the shaded square) through every frame before looking at anything else."],
+["Movement patterns","Clockwise / anticlockwise around corners; one place per step; steps that grow (1, 2, 3); positions that alternate or bounce at an edge. Count the step size between every pair of frames."],
+["Rotation","Usually 45°, 90° or 135° per step. Check the direction and whether it’s the whole figure or one part rotating."],
+["Shading and alternation","Shaded ↔ unshaded flips each step, or shading moves position. Odd and even frames sometimes follow different rules."],
+["Counting","Sides, dots, lines or segments go up or down by a fixed amount; sometimes two counts move in opposite directions."],
+["Missing middle (Test 5 style)","When the ? is in the middle, use the frames on both sides: the answer must fit the step before and the step after."],
+["Odd one out (2023 style)","Find the property three figures share — symmetry, number of items, touching or not touching, inside or outside, arrow direction, identical pairs — then spot the one that breaks it."],
+["Pace","At 23 questions in 15 minutes you have about 39 seconds each. If no rule appears within a minute, flag it, guess, and move on."]]},
+numerical:{t:"Numerical speed sheet",items:[
+["Drop the zeros","Work in thousands or millions until the last step. 25% of 200k = 50k. × 1.3 = add 30%: 27 × 1.3 = 27 + 8.1 = 35.1."],
+["Same pie: add slices first","Add the percentages, multiply by the total once. For “everything except one slice”, use 100% minus that slice."],
+["Two-wallet rule","Never average percentages from charts with different totals. Convert each to real amounts, add, then divide by the combined total."],
+["Midpoint bracketing","A combined percentage lies between the two percentages, pulled toward the larger total — cross out options on the wrong side. For 1,875 ÷ 75: 20 × 75 = 1,500 and 30 × 75 = 2,250, so it’s 25."],
+["Last-digit filter","If the total ends in 5 and the unit price ends in 5, the quantity must be odd. Even options are out."],
+["50% anchor","13 → 20 is +7. Half of 13 is 6.5 (50%); the extra 0.5 is about 4%. So about 54%."],
+["Cancel before multiplying","(35 × 13) : (25 × 20) → divide both by 5 → 91 : 100. Same quantities on both sides? Compare unit prices directly."],
+["Shop offers","Convert to physical items first (6 pints in 2-pint bottles = 3 bottles). Pay for full bundles, then full price for leftovers. 12 bottles on 3-for-2 = 8 paid."],
+["Line graphs: gridline filter","For highest/lowest combined month, use one gridline to discard outliers, then compare the last two or three by cancelling dots at the same height."],
+["Percentage base","“Lower than X” divides by X. “Increase from A” divides by A. The 2023 paper’s own key got this wrong (Q6)."],
+["Reverse percentages","After a 20% rise, divide by 1.2 — never subtract 20%."],
+["Audit the key","Unofficial packs have arithmetic slips and charts that don’t sum to 100%. Trust the maths over a printed answer."]]},
+format:{t:"Format & timing",items:[
+["Nobody publishes it officially","Chevron and Dragnet don’t publish the exact format. Your invite email and the on-screen instructions are the only real authority. Here’s what the sources say:"],
+["What you heard","63 questions: numerical 20 in 20 min, verbal 20 in 20 min, abstract in 15 min. 63 − 40 leaves 23 abstract questions, which is the app’s default simulation."],
+["Your prep pack’s cover","20 numerical in 20 min, 20 verbal in 20 min, 10–16 abstract in 10 min; equal marks, no negative marking. (The pack’s own abstract tests say 30 in 25 min.)"],
+["The 2023 paper","States 17 minutes for 20 verbal questions."],
+["Candidate reports online","About one minute per question; often 20 numerical and 20 verbal in about 17 minutes each, and around 16 abstract in 16 minutes."],
+["Pace checkpoints (63-question format)","Numerical: question 6 by 5 min, 11 by 10 min, 16 by 15 min. Verbal: same. Abstract (23 in 15 min): question 8 by 5 min, 16 by 10 min."],
+["Two-pass rule","First pass: answer everything you can in under a minute and flag the rest. Second pass: return to flags. Last 30 seconds: make sure nothing is blank."],
+["Unknowns to check in your invite","Whether a calculator is allowed, whether you can go back inside a section, the section order, and whether wrong answers lose marks."]]}};
+const examDays=()=>{const p=(S.prefs.examDate||"2026-12-12").split("-").map(Number),ex=new Date(p[0],p[1]-1,p[2]),t=new Date();t.setHours(0,0,0,0);return Math.round((ex-t)/864e5)};
+function vExam(){
+  if(!PQ)return `<div class="card"><h2>Exam prep</h2><p class="mut">Loading…</p></div>`;
+  const p=S.prefs,pk=p.simp||"heard",P=PRESETS[pk],dd=examDays(),sims=S.sims||[],tab=V.extab||"plan",G=GUIDE[tab];
+  const seg=(k,vals,cur)=>`<div class="seg">${vals.map(([v,l])=>`<button class="${cur===v?"on":""}" data-act="simpref" data-k="${k}" data-val="${v}">${l}</button>`).join("")}</div>`;
+  const last=sims[0];
+  return `<section class="dhead"><div><div class="dnum">Chevron Dragnet aptitude test</div><h1>${dd>1?`${dd} days to go`:dd===1?"Tomorrow":dd===0?"Today’s the day":"Exam prep"}</h1><div class="chips"><span>Numerical</span><span>Verbal</span><span>Abstract</span><span>Real past questions</span></div></div>
+  <div class="dstat"><span class="ring" style="--m:${S.bests.sim||0}"><b>${S.bests.sim!=null?S.bests.sim+"%":"—"}</b></span><p><b>Best simulation</b><br>${sims.length} taken${last?`<br>Last: ${last.c}/${last.n} (${last.pct}%)`:"<br>None yet"}</p></div></section>
+  <section class="card launch"><div><h2>Full exam simulation</h2><p class="mut" style="margin:8px 0 4px">Three sections back to back, each with its own clock. You can’t return to a section once it ends, and marks only appear at the end — like the real thing. Questions come from your real past papers, least-seen first.</p>
+   <div class="lbl">Format</div>${seg("simp",[["heard","What you heard (63)"],["pack","Pack cover (56)"],["reported","Reports (56)"]],pk)}
+   <div class="lbl">Verbal style</div>${seg("simv",[["mix","Mixed"],["tfcs","True/False/CS"],["comp","Comprehension"]],p.simv||"mix")}
+   <div class="lbl">Abstract style</div>${seg("sima",[["mix","Mixed"],["series","Series only"]],p.sima||"mix")}</div>
+   <div><table class="dt simt"><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>${P.s.map(([s,n,m])=>`<tr><td>${SECN[s]}</td><td>${n}</td><td>${m} min</td></tr>`).join("")}<tr><td><b>Total</b></td><td><b>${P.s.reduce((a,x)=>a+x[1],0)}</b></td><td><b>${P.s.reduce((a,x)=>a+x[2],0)} min</b></td></tr></tbody></table>
+   <button class="btn pri big" data-act="sim" style="width:100%;margin-top:14px">Start the simulation</button>
+   <button class="btn" data-act="y23full" style="width:100%;margin-top:8px">Or sit the full 2023 Dragnet paper</button>
+   <p class="small mut" style="margin-top:10px">Comprehension-style verbal has only the 2023 paper’s 20 questions, so “Mixed” is best for repeat runs.</p></div></section>
+  ${sims.length?`<section class="card sec"><div class="hdr"><h2>Your simulations</h2><span class="mut small">most recent first</span></div><div class="scroll"><table class="sess"><thead><tr><th>Date</th><th>Paper</th><th class="r">Total</th><th class="r">Numerical</th><th class="r">Verbal</th><th class="r">Abstract</th></tr></thead><tbody>${sims.slice(0,8).map(r=>{const f=nm=>{const s=r.sec.find(x=>x.name.startsWith(nm));return s?`${s.c}/${s.n}`:"—"};return `<tr><td>${r.d.slice(5)}</td><td>${esc(r.l.replace("Chevron simulation · ",""))}</td><td class="r">${r.c}/${r.n} (${r.pct}%)</td><td class="r">${f("Numerical")}</td><td class="r">${f("Verbal")}</td><td class="r">${f("Abstract")}</td></tr>`}).join("")}</tbody></table></div></section>`:""}
+  <div class="tabs">${Object.entries(GUIDE).map(([k,g])=>`<button class="${tab===k?"on":""}" data-act="extab" data-t="${k}">${g.t}</button>`).join("")}</div>
+  <div class="traps">${G.items.map(([h,b])=>`<div class="trap gd"><b>${esc(h)}</b>${esc(b)}</div>`).join("")}</div>
+  ${tab==="plan"?`<p class="small mut" style="margin-top:12px">Exam date used for the countdown: <input type="date" id="exd" value="${esc(p.examDate||"2026-12-12")}" class="tsearch" style="width:auto;display:inline-block;margin:0 0 0 6px;min-height:40px"></p>`:""}`;
 }
 
 /* ---------- stats ---------- */
@@ -1268,8 +1414,9 @@ function render(){
   ros.forEach(r=>r.disconnect());ros=[];FIG={};
   document.body.classList.toggle("qm",V.v==="quiz");
   let h="";
-  try{h=V.v==="home"?vHome():V.v==="days"?vDays():V.v==="day"?vDay():V.v==="quiz"?vQuiz():V.v==="result"?vResult():V.v==="cards"?vCards():V.v==="pq"?vPQ():vStats()}catch(e){h=`<div class="card"><h2>Something went wrong</h2><p class="mut">${esc(e.message)}</p><button class="btn" data-act="nav" data-v="home">Home</button></div>`}
+  try{h=V.v==="home"?vHome():V.v==="days"?vDays():V.v==="day"?vDay():V.v==="quiz"?vQuiz():V.v==="result"?vResult():V.v==="cards"?vCards():V.v==="pq"?vPQ():V.v==="exam"?vExam():vStats()}catch(e){h=`<div class="card"><h2>Something went wrong</h2><p class="mut">${esc(e.message)}</p><button class="btn" data-act="nav" data-v="home">Home</button></div>`}
   app.innerHTML=h;chips();mountCharts();if(V.v==="quiz")saveQ();
+  const exd=$("#exd");if(exd)exd.addEventListener("change",()=>{S.prefs.examDate=exd.value;save();render()});
   const tq=$("#tq");if(tq)tq.addEventListener("input",()=>{const s=tq.value.trim().toLowerCase();document.querySelectorAll("#tl li").forEach(li=>{li.style.display=!s||li.dataset.s.includes(s)?"":"none"})});
 }
 function go(v,extra={}){if(Q&&!Q.done&&V.v==="quiz"&&v!=="quiz"){stopTimer()}V={...V,...extra,v};const h=v==="day"?"day-"+V.day:v;try{if(location.hash!=="#"+h)history.replaceState(null,"","#"+h)}catch(e){}render();window.scrollTo(0,0)}
@@ -1291,18 +1438,24 @@ document.addEventListener("click",e=>{
   if(act==="dorestore"){try{const x=JSON.parse($("#rsin").value.trim());if(typeof x!=="object"||typeof x.ans!=="number")throw 0;S=Object.assign(S0(),x);save();toast("Progress restored.");return render()}catch(err){toast("That doesn’t look like a valid backup code.");return}}
   if(act==="start")return startQuiz(b.dataset.mode,b.dataset.scope,{t:+b.dataset.t||null,sec:b.dataset.sec||"verbal"});
   if(act==="topic")return startQuiz("practice","topic",{day:+b.dataset.d,topic:b.dataset.t});
-  if(!Q&&["opt","hint","nextq","quit","tag","prev","flag","jump","submit","retry"].includes(act))return;
+  if(act==="sim")return startSim(S.prefs.simp||"heard");
+  if(act==="y23full")return start2023();
+  if(act==="simpref"){S.prefs[b.dataset.k]=b.dataset.val;save();return render()}
+  if(act==="extab"){V.extab=b.dataset.t;return render()}
+  if(!Q&&["opt","hint","nextq","quit","tag","prev","flag","jump","submit","retry","simgo"].includes(act))return;
   if(act==="opt")return answer(+b.dataset.i);
   if(act==="hint"){Q.ans[Q.i].hint=true;return render()}
-  if(act==="nextq"){if(Q.mode==="exam"){Q.i=Math.min(Q.list.length-1,Q.i+1);return render()}return next()}
-  if(act==="prev"){Q.i=Math.max(0,Q.i-1);return render()}
+  if(act==="nextq"){if(Q.mode==="exam"){const hi=Q.sections?Q.sections[Q.sec].to:Q.list.length;Q.i=Math.min(hi-1,Q.i+1);return render()}return next()}
+  if(act==="prev"){const lo=Q.sections?Q.sections[Q.sec].from:0;Q.i=Math.max(lo,Q.i-1);return render()}
   if(act==="jump"){Q.i=+b.dataset.i;return render()}
   if(act==="flag"){Q.ans[Q.i].flag=!Q.ans[Q.i].flag;return render()}
-  if(act==="submit"){const un=Q.ans.filter(x=>x.c===null).length;if(un&&!Q.confirm){Q.confirm=true;return render()}return finish()}
+  if(act==="submit"){const lo=Q.sections?Q.sections[Q.sec].from:0,hi=Q.sections?Q.sections[Q.sec].to:Q.list.length;const un=Q.ans.slice(lo,hi).filter(x=>x.c===null).length;if(un&&!Q.confirm){Q.confirm=true;return render()}return Q.sections?endSection(false):finish()}
+  if(act==="simgo"){Q.intro=false;Q.secT0=Date.now();Q.i=Q.sections[Q.sec].from;saveQ();render();window.scrollTo(0,0);return}
   if(act==="tag"){const a=Q.ans[Q.i],t=b.dataset.tag;if(a.tag)S.errs[a.tag]=Math.max(0,(S.errs[a.tag]||1)-1);a.tag=a.tag===t?null:t;if(a.tag)S.errs[a.tag]=(S.errs[a.tag]||0)+1;const m=S.mist.find(x=>x.id===a.mref);if(m)m.tag=a.tag;save();return render()}
   if(act==="quit"){stopTimer();dropQ();const wasDay=Q.day,wasPQ=Q.pq,sec=Q.pqsec;Q=null;return wasDay?go("day",{day:wasDay}):wasPQ?go("pq",{pqsec:sec}):go("home")}
   if(act==="retry"){const list=Q.retry.map(q=>({...q}));return startQuiz("practice","retry",{list})}
-  if(act==="again"&&V.v==="result"){if(Q.pq)return startQuiz(Q.mode,Q.pqt?"pq":"pqmix",{t:Q.pqt,sec:Q.pqsec});return startQuiz(Q.mode,Q.scope==="retry"||Q.scope==="topic"?"smart":Q.scope)}
+  if(act==="again"&&V.v==="result"&&Q.sections){return Q.sim==="y2023"?start2023():startSim(Q.sim)}
+  if(act==="again"&&V.v==="result"){if(Q.scope==="y23")return startQuiz(Q.mode,"y23",{sec:Q.pqsec});if(Q.pq)return startQuiz(Q.mode,Q.pqt?"pq":"pqmix",{t:Q.pqt,sec:Q.pqsec});return startQuiz(Q.mode,Q.scope==="retry"||Q.scope==="topic"?"smart":Q.scope)}
   if(act==="deck")return openDeck(b.dataset.d);
   if(act==="flip"){CD.flip=!CD.flip;return render()}
   if(act==="got")return cardMove(true);
@@ -1312,14 +1465,14 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,textarea"))return;
-  if(V.v==="quiz"&&Q&&!Q.done){const k=e.key.toLowerCase(),q=Q.list[Q.i];let i="abcde".indexOf(k);if(i<0&&/^[1-5]$/.test(k))i=+k-1;
+  if(V.v==="quiz"&&Q&&!Q.done){if(Q.sections&&Q.intro)return;const k=e.key.toLowerCase(),q=Q.list[Q.i];let i="abcdef".indexOf(k);if(i<0&&/^[1-6]$/.test(k))i=+k-1;
     if(i>=0&&i<q.opts.length){e.preventDefault();return answer(i)}
     if(k==="h"&&Q.mode!=="exam"&&Q.ans[Q.i].c===null){Q.ans[Q.i].hint=true;return render()}
-    if(Q.mode==="exam"){if(k==="arrowright"){Q.i=Math.min(Q.list.length-1,Q.i+1);render()}if(k==="arrowleft"){Q.i=Math.max(0,Q.i-1);render()}return}
+    if(Q.mode==="exam"){if(Q.sections&&Q.intro)return;const lo=Q.sections?Q.sections[Q.sec].from:0,hi=Q.sections?Q.sections[Q.sec].to:Q.list.length;if(k==="arrowright"){Q.i=Math.min(hi-1,Q.i+1);render()}if(k==="arrowleft"){Q.i=Math.max(lo,Q.i-1);render()}return}
     if((k==="enter"||k==="arrowright")&&Q.ans[Q.i].c!==null){e.preventDefault();next()}return}
   if(V.v==="cards"&&CD){if(e.key===" "){e.preventDefault();CD.flip=!CD.flip;render()}else if(e.key==="ArrowRight"&&CD.flip)cardMove(true);else if(e.key==="ArrowLeft"&&CD.flip)cardMove(false)}
 });
-function route(){const h=(location.hash||"").slice(1);if(V.v==="quiz"&&Q&&!Q.done)return;const m=h.match(/^day-([1-8])$/);if(m){V={...V,v:"day",day:+m[1]}}else if(["home","days","cards","stats","pq"].includes(h)){V={...V,v:h}}else V={...V,v:"home"};render()}
+function route(){const h=(location.hash||"").slice(1);if(V.v==="quiz"&&Q&&!Q.done)return;const m=h.match(/^day-([1-8])$/);if(m){V={...V,v:"day",day:+m[1]}}else if(["home","days","cards","stats","pq","exam"].includes(h)){V={...V,v:h}}else V={...V,v:"home"};render()}
 window.addEventListener("hashchange",route);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 if(!resumeQ())route();

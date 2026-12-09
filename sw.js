@@ -1,7 +1,7 @@
 // Keeps the trainer working offline and after the browser has been in the background.
 // Pages load fresh from the network when online (so updates show straight away)
 // and fall back to the saved copy when offline.
-const CACHE = "dragnet8-v2";
+const CACHE = "dragnet8-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
