@@ -32,6 +32,22 @@ p{margin:0}
 button{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tile{display:grid;gap:6px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tile:hover{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--pan);border-radius:99px;padding:0 14px;min-height:44px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.right{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:600}
+.chip.miss{background:var(--ors);border-color:var(--or);font-weight:600}
+.chip.wrong{background:var(--bads);border-color:var(--bad);text-decoration:line-through}
+.chip:disabled{cursor:default}
+.ftab{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:8px}
+.ftab span{display:grid;background:var(--sub);border-radius:10px;padding:6px 8px;font-size:13px}
+.ftab b{font-size:15px}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tlist .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -71,7 +87,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 </style>
 <header class="top"><div class="topin">
 <button class="brand" data-act="nav" data-v="home"><i></i><span>Dragnet 8</span></button>
-<nav class="tnav" id="tnav"><button data-act="nav" data-v="home">Home</button><button data-act="nav" data-v="days">Lessons</button><button data-act="nav" data-v="pq" data-pqnav hidden>Past questions</button><button data-act="nav" data-v="exam" data-pqnav hidden>Exam</button><button data-act="nav" data-v="cards">Flashcards</button><button data-act="nav" data-v="stats">Scoreboard</button></nav>
+<nav class="tnav" id="tnav"><button data-act="nav" data-v="home">Home</button><button data-act="nav" data-v="days">Lessons</button><button data-act="nav" data-v="pq" data-pqnav hidden>Past questions</button><button data-act="nav" data-v="exam" data-pqnav hidden>Exam</button><button data-act="nav" data-v="lab">Speed Lab</button><button data-act="nav" data-v="cards">Flashcards</button><button data-act="nav" data-v="stats">Scoreboard</button></nav>
 <div class="chipsT num" id="chips"></div>
 </div></header>
 
@@ -298,7 +314,7 @@ textarea.cp{width:100%;min-height:160px;border:1px solid var(--line);border-radi
 <button data-act="nav" data-v="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Lessons</button>
 <button data-act="nav" data-v="pq" data-pqnav hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Past Qs</button>
 <button data-act="nav" data-v="exam" data-pqnav hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2h6"/></svg>Exam</button>
-<button data-act="nav" data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</button>
+<button data-act="nav" data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Lab</button>
 <button data-act="nav" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Scores</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -1075,7 +1091,7 @@ function vHome(){
   const mode=(ic,act,t,s,extra="")=>`<button class="mode" data-act="${act}" ${extra}><span class="ic">${IC[ic]}</span><span><b>${t}</b><span>${s}</span></span><span class="go">Start</span></button>`;
   const pq=(Q&&!Q.done)?Q:loadQ();
   const banner=pq?`<div class="card resume"><div><b>Unfinished: ${esc(pq.label)}</b><span class="mut small">Question ${pq.i+1} of ${pq.list.length} · ${pq.ans.filter(a=>a.c!==null).length} answered</span></div><div class="row"><button class="btn pri" data-act="resume">Resume</button><button class="btn" data-act="discard">Discard</button></div></div>`:"";
-  const exb=PQ?`<section class="card exban"><div><span class="small">${examDays()>0?`${examDays()} day${examDays()===1?"":"s"} to your Chevron test`:"Chevron test"}</span><h2>Rehearse the real thing</h2><p>Full timed simulation with real past questions: numerical, verbal and abstract, back to back.</p></div><div class="row"><button class="btn pri" data-act="sim">Start a simulation</button><button class="btn" data-act="nav" data-v="exam">Exam plan & guides</button></div></section>`:"";
+  const exb=PQ?`<section class="card exban"><div><span class="small">${examDays()>0?`${examDays()} day${examDays()===1?"":"s"} to your Chevron test`:"Chevron test"}</span><h2>Rehearse the real thing</h2><p>Full timed simulation with real past questions: numerical, verbal and abstract, back to back.</p></div><div class="row"><button class="btn pri" data-act="sim">Start a simulation</button><button class="btn" data-act="nav" data-v="exam">Exam plan & guides</button><button class="btn" data-act="nav" data-v="lab">Speed Lab</button></div></section>`:`<section class="card exban"><div><h2>Speed Lab</h2><p>60-second reflex drills for percentages, ratios and estimates, plus a verbal trap trainer.</p></div><div class="row"><button class="btn pri" data-act="nav" data-v="lab">Open the Speed Lab</button></div></section>`;
   return `${banner}${exb}<section class="hero"><div class="hl"><h1>Dragnet numerical trainer</h1><p class="lede">Days 1–8 of your masterclasses in one place: ${tot("lessons")} lessons, ${tot("tricks")} speed tricks, ${fixedCount} guide questions and ${genCount} question generators that never run dry.</p></div>
   <div class="route" aria-label="Eight-day study route">${DAYS.map(stn).join("")}</div></section>
   <section class="grid2 sec">
@@ -1405,21 +1421,174 @@ function summary(){
   if(tops.length){L.push("Weakest topics:");tops.forEach(([k,v])=>{const [d,t]=k.split("|");L.push(`  Day ${d} ${t}: ${v.c}/${v.a}`)})}
   const e=Object.entries(S.errs).filter(x=>x[1]);if(e.length)L.push("Miss reasons: "+e.map(([t,n])=>`${t} ${n}`).join(", "));
   if(S.bests.mock!=null)L.push(`Best mock: ${S.bests.mock}%`);
+  if(S.lab){const lb=S.lab,b=Object.keys(DR).filter(k=>lb.n["best_"+k]!=null).map(k=>`${DR[k].n} ${lb.n["best_"+k]}`);if(b.length)L.push("Speed Lab bests (60s): "+b.join(", "));if(lb.n.best_mix!=null)L.push(`Mixed sprint best: ${lb.n.best_mix}`);const tv=Object.entries(lb.v).filter(x=>x[1].a).map(([k,x])=>`${TT[k][0]} ${x.c}/${x.a}`);if(tv.length)L.push("Verbal traps: "+tv.join(", "));const rs=Object.entries(lb.rs).filter(x=>x[1].a).map(([k,x])=>`${k} ${x.c}/${x.a}`);if(rs.length)L.push("Abstract rules spotted: "+rs.join(", "));if(lb.p2&&lb.p2.a)L.push(`Pick-two verbal: ${lb.p2.c||0}/${lb.p2.a}`)}
   if(S.sessions.length){L.push("Recent sessions:");S.sessions.slice(0,5).forEach(s=>L.push(`  ${s.d} ${s.l}: ${s.c}/${s.n} in ${mmss(s.s)}`))}
   return L.join("\n");
 }
+
+/* ---------- speed lab ---------- */
+const labS=()=>S.lab||(S.lab={n:{},v:{},rs:{},rsq:{a:0,c:0},p2:{}});
+const r1=x=>Math.round(x*10)/10;
+const fmt=x=>{const v=Math.round(x*100)/100;return D.nf(v,Math.abs(v-Math.round(v))<1e-9?0:Math.abs(v*10-Math.round(v*10))<1e-9?1:2)};
+const pctS=x=>fmt(x)+"%";
+function four(ans,ds){const seen=new Set([ans]),o=[ans];for(const d of ds){if(o.length>=4)break;if(d!=null&&!seen.has(d)){seen.add(d);o.push(d)}}let k=1;while(o.length<4){const f=ans+" ("+(k++)+")";if(!seen.has(f)){seen.add(f);o.push(f)}}const s=D.shuf(o);return{opts:s,a:s.indexOf(ans)}}
+const FP=[["1/2",50],["1/3",33.3],["2/3",66.7],["1/4",25],["3/4",75],["1/5",20],["2/5",40],["3/5",60],["4/5",80],["1/6",16.7],["5/6",83.3],["1/7",14.3],["2/7",28.6],["1/8",12.5],["3/8",37.5],["5/8",62.5],["7/8",87.5],["1/9",11.1],["2/9",22.2],["1/11",9.1],["1/12",8.3],["5/12",41.7],["1/16",6.25],["3/16",18.75],["1/20",5],["3/20",15],["1/25",4],["1/40",2.5]];
+const DR={
+fp:{n:"Fractions ↔ percentages",d:"The 28 conversions that turn long division into recall.",g(){const i=D.ri(0,FP.length-1),[f,p]=FP[i],near=D.shuf(FP.filter((x,j)=>j!==i&&Math.abs(x[1]-p)<22)).slice(0,5);if(Math.random()<.5)return{q:`${f} as a percentage?`,...four(pctS(p),near.map(x=>pctS(x[1]))),tip:`${f} = ${pctS(p)}. Learn the unit fractions (1/8 = 12.5%, 1/6 = 16.7%, 1/7 = 14.3%, 1/9 = 11.1%, 1/12 = 8.3%), then multiply: 3/8 = 3 × 12.5%.`};return{q:`${pctS(p)} as a fraction?`,...four(f,near.map(x=>x[0])),tip:`${pctS(p)} = ${f}. Spotting the fraction lets you divide instead of multiply: 37.5% of 640 = 3/8 of 640 = 240.`}}},
+po:{n:"Percentage of a number",d:"Build any % from 10%, 5% and 1%.",g(){for(;;){const p=D.pick([5,10,12.5,15,20,25,30,35,40,45,55,60,65,70,75,80,85,90,95]),b=D.pick([80,120,160,240,280,320,360,400,440,480,560,640,720,840,960,1200,1600,2400]),r=p*b/100;if(r%1)continue;const t=p===12.5?`12.5% = 1/8, so ${b} ÷ 8 = ${fmt(r)}.`:p%5===0&&p%10?`10% of ${b} = ${fmt(b/10)}, 5% = ${fmt(b/20)}. ${p}% = ${p>=10?`${Math.floor(p/10)} × ${fmt(b/10)} + `:""}${fmt(b/20)} = ${fmt(r)}.`:`10% of ${b} = ${fmt(b/10)}, so ${p}% = ${p/10} × ${fmt(b/10)} = ${fmt(r)}.`;return{q:`${fmt(p)}% of ${D.nf(b,0)} = ?`,...four(fmt(r),[fmt(b-r),fmt(r*1.1),fmt(r*.9),fmt(r+b/20),fmt(r-b/20)]),tip:t}}}},
+pc:{n:"Percentage change",d:"Change ÷ the ORIGINAL value. The most-tested trap in the pack.",g(){for(;;){const A=D.pick([20,25,40,50,60,75,80,120,125,150,160,200,240,250,300,400,500,800]),p=D.pick([-60,-50,-40,-25,-20,-15,-12.5,-10,10,12.5,15,20,25,30,40,50,60,75,100,150]),B=A*(1+p/100);if(B%1)continue;const wrong=(B-A)/B*100;return{q:`A figure moves from ${A} to ${B}. Percentage change?`,...four((p>0?"+":"")+pctS(p),[(wrong>0?"+":"")+pctS(r1(wrong)),(p>0?"−":"+")+pctS(Math.abs(p)),(p>0?"+":"")+pctS(p+5),(p>0?"+":"")+pctS(p-5)]),tip:`(${B} − ${A}) ÷ ${A} = ${fmt(B-A)} ÷ ${A} = ${pctS(p)}. Dividing by the new value (${B}) gives ${pctS(r1(wrong))} — that’s the trap option.`}}}},
+rp:{n:"Reverse percentages",d:"Divide by the multiplier. Never subtract the %.",g(){for(;;){const O=D.pick([40,60,80,120,160,200,240,300,360,400,480,500,600,800]),p=D.pick([5,10,15,20,25,30,40,50,-10,-20,-25,-40]),N=O*(1+p/100);if(N%1)continue;const m=fmt(1+p/100);return{q:`After a ${Math.abs(p)}% ${p>0?"increase":"decrease"} a value is ${fmt(N)}. What was it before?`,...four(fmt(O),[fmt(N*(1-p/100)),fmt(N-p),fmt(O+N*.05),fmt(O*.95)]),tip:`${fmt(N)} ÷ ${m} = ${fmt(O)}. Subtracting ${Math.abs(p)}% of ${fmt(N)} gives ${fmt(N*(1-p/100))} — wrong, because the % was of the ORIGINAL.`}}}},
+sc:{n:"Successive changes",d:"Multiply the multipliers.",g(){const p1=D.pick([10,20,25,50,-10,-20,-25,-50]),p2=D.pick([10,20,25,50,-10,-20,-25,-50]),net=((1+p1/100)*(1+p2/100)-1)*100,s=x=>(x>0?"+":x<0?"−":"")+pctS(Math.abs(r1(x)));return{q:`${s(p1)} then ${s(p2)}. Overall change?`,...four(s(net),[s(p1+p2),s(net+5),s(net-5),s(-net),s(net+10),s(net-10)]),tip:`${fmt(1+p1/100)} × ${fmt(1+p2/100)} = ${fmt((1+p1/100)*(1+p2/100))} → ${s(net)}. Adding the two (${s(p1+p2)}) is the trap: the second change acts on the new value.`}}},
+ra:{n:"Ratio split",d:"One part = total ÷ sum of parts.",g(){const r=D.pick([[2,3],[3,5],[1,4],[2,5],[3,7],[1,2,3],[2,3,4],[1,3,5],[3,4,5]]),s=r.reduce((a,b)=>a+b,0),u=D.pick([6,8,12,15,20,24,25,30,40,45]),T=s*u,k=D.ri(0,r.length-1),nm=["first","second","third"][k];return{q:`${D.nf(T,0)} is shared in the ratio ${r.join(" : ")}. The ${nm} share?`,...four(D.nf(r[k]*u,0),[D.nf(T-r[k]*u,0),D.nf(r[k]*u+u,0),D.nf(r[k]*u-u,0),D.nf(r[(k+1)%r.length]*u,0),D.nf(r[k]*u*2,0),D.nf(Math.round(T/r[k]),0)]),tip:`${r.join(" + ")} = ${s} parts. One part = ${D.nf(T,0)} ÷ ${s} = ${u}. ${nm[0].toUpperCase()+nm.slice(1)} share = ${r[k]} × ${u} = ${D.nf(r[k]*u,0)}.`}}},
+ed:{n:"Estimate a division",d:"Bracket with round multiples, then use the last digit.",g(){const d=D.pick([15,25,35,45,55,65,75,125,24,36,48]),q=D.ri(12,96),x=d*q;return{q:`${D.nf(x,0)} ÷ ${d} = ?`,...four(String(q),[String(q+(q%2?1:2)*(q>50?-3:3)),String(Math.round(q*1.12)),String(Math.round(q*.88)),String(q+10)]),tip:`Bracket: ${d} × ${Math.floor(q/10)*10} = ${D.nf(d*Math.floor(q/10)*10,0)} and ${d} × ${Math.floor(q/10)*10+10} = ${D.nf(d*(Math.floor(q/10)*10+10),0)}, so the answer is between. Then check the last digit: ${d} × ${q} ends in ${String(x).slice(-1)}.`}}},
+cf:{n:"Which is bigger?",d:"Cross-multiply instead of dividing.",g(){for(;;){const a=D.ri(11,49),b=D.ri(a+5,a+40),c=a+D.ri(-6,8),d=b+D.ri(-6,10);if(c<1||d<=c||a*d===c*b||Math.abs(a/b-c/d)>.06)continue;const big=a*d>c*b?`${a}/${b}`:`${c}/${d}`;const s=D.shuf([`${a}/${b}`,`${c}/${d}`]);const o=[...s,"They are equal"];return{q:`Which is larger: ${a}/${b} or ${c}/${d}?`,opts:o,a:o.indexOf(big),tip:`${a} × ${d} = ${D.nf(a*d,0)} vs ${c} × ${b} = ${D.nf(c*b,0)}. The bigger cross-product sits with the bigger fraction: ${big}. Use this for “which year had the highest ratio” questions.`}}}},
+wa:{n:"Weighted averages",d:"Total ÷ total. Never average two averages.",g(){for(;;){const n1=D.pick([10,20,30,40,60]),n2=D.pick([10,20,30,40,60]),m1=D.ri(40,80),m2=D.ri(40,90),t=n1*m1+n2*m2,av=t/(n1+n2);if(n1===n2||av%1||m1===m2)continue;return{q:`${n1} people average ${m1}; ${n2} people average ${m2}. Overall average?`,...four(fmt(av),[fmt((m1+m2)/2),fmt(av+2),fmt(av-2),fmt(av+1)]),tip:`(${n1}×${m1} + ${n2}×${m2}) ÷ ${n1+n2} = ${D.nf(t,0)} ÷ ${n1+n2} = ${fmt(av)}. The plain average ${fmt((m1+m2)/2)} ignores the group sizes. Shortcut: the answer sits nearer the bigger group’s average.`}}}},
+ma:{n:"Missing value from an average",d:"Total = count × average.",g(){const n=D.ri(4,6),M=D.ri(12,60),xs=Array.from({length:n-1},()=>M+D.ri(-12,12)),last=n*M-xs.reduce((a,b)=>a+b,0);if(last<=0)return this.g();return{q:`The average of ${n} numbers is ${M}. ${n-1} of them are ${xs.join(", ")}. What is the last one?`,...four(String(last),[String(M),String(last+n),String(last-n),String(last+10)]),tip:`Total = ${n} × ${M} = ${n*M}. Known total = ${xs.reduce((a,b)=>a+b,0)}. Last = ${last}. Faster: add each number’s distance from ${M} (${xs.map(x=>(x-M>=0?"+":"")+(x-M)).join(" ")}) — the last one must cancel it.`}}},
+pp:{n:"Percent vs percentage points",d:"20% → 25% is +5 points but +25%.",g(){for(;;){const a=D.pick([4,5,8,10,12,15,16,20,24,25,30,40,50]),b=a+D.pick([-10,-5,-4,-3,-2,2,3,4,5,6,8,10]);if(b<=0)continue;const pts=b-a,pct=(b-a)/a*100;if(Math.abs(pct*10-Math.round(pct*10))>1e-9)continue;const askP=Math.random()<.5,s=x=>(x>0?"+":"−")+fmt(Math.abs(x));return askP?{q:`A rate goes from ${a}% to ${b}%. Change in percentage POINTS?`,...four(s(pts)+" points",[s(pct)+" points",s(-pts)+" points",s(pts*2)+" points",s(pts+1)+" points",s(pts-1||pts+2)+" points"]),tip:`Points = ${b} − ${a} = ${s(pts)}. The relative change (${s(pct)}%) is a different question.`}:{q:`A rate goes from ${a}% to ${b}%. Percentage change in the rate?`,...four(s(pct)+"%",[s(pts)+"%",s(-pct)+"%",s(pct/2)+"%",s(pct+5)+"%",s(pct*2)+"%"]),tip:`(${b} − ${a}) ÷ ${a} = ${s(pct)}%. “${s(pts)}%” is the points change written wrongly — the classic trap.`}}}},
+un:{n:"Units and scale",d:"Millions ÷ thousands = thousands.",g(){const k=D.pick(["mt","bm","tk"]);if(k==="mt"){const v=D.pick([12,18,24,36,48,60,72,90]),p=D.pick([3,4,6,8,12]);const r=v*1000/p;return{q:`₦${v} million shared among ${p} thousand people. Per person?`,...four("₦"+D.nf(r,0),["₦"+D.nf(r/10,0),"₦"+D.nf(r*10,0),"₦"+D.nf(v/p,0)]),tip:`${v},000,000 ÷ ${p},000 = ${v} ÷ ${p} × 1,000 = ₦${D.nf(r,0)}. Million ÷ thousand leaves a factor of 1,000.`}}if(k==="bm"){const v=D.pick([1.2,2.4,3.6,4.8,7.2,9.6]),p=D.pick([3,4,6,8,12]),r=v*1000/p;return{q:`$${v} billion over ${p} million units. Per unit?`,...four("$"+fmt(r),["$"+fmt(r/10),"$"+fmt(r*10),"$"+fmt(v/p)]),tip:`Billion ÷ million = ×1,000. ${v} ÷ ${p} = ${fmt(v/p)}, × 1,000 = $${fmt(r)}.`}}const g=D.pick([2.5,4,7.5,12,15,30]),c=D.pick([0.4,0.5,0.6,0.8,1.2,1.5]);return{q:`At £1 = $${c}, how many pounds is $${D.nf(g*1000,0)}?`,...four("£"+D.nf(g*1000/c,0),["£"+D.nf(g*1000*c,0),"£"+D.nf(g*1000/c/10,0),"£"+D.nf(g*1000/c+1000,0)]),tip:`Dollars ÷ (dollars per pound) = pounds: ${D.nf(g*1000,0)} ÷ ${c} = £${D.nf(g*1000/c,0)}. Sense check: if £1 buys less than $1, you get MORE pounds than dollars.`}}}};
+const DRK=Object.keys(DR);
+
+/* verbal traps: original practice items (not from any pack) */
+const TT={qual:["Quantity words","some, several, many, most, few, all — the statement can’t claim more than the passage does."],poss:["Possibility and conditions","may, could, expected, if, unless describe possibilities and conditions, not outcomes."],freq:["Frequency words","typically, usually, rarely, never. “Rarely” means it does happen sometimes."],cause:["Cause vs link","Happening together or one after the other is not cause, unless the passage says because / led to / as a result."],out:["Outside knowledge","True in real life is not True here. Only the passage counts."],scope:["Scope and totals","One region ≠ the whole country; a percentage ≠ a number; a list ≠ the complete list."],time:["Time frame","A past figure says nothing about now, and a plan says nothing about what happened."],comp:["Comparisons and rankings","Biggest rise ≠ highest level; “most promising” ≠ “most profitable”; a list of reasons has no “main” one unless stated."],para:["Paraphrase — it IS True","Same meaning, different words. Don’t mark Cannot Say just because the wording changed."],con:["Direct contradiction — False","The passage states the opposite or a figure that rules the statement out."],logic:["Combining and logic","Chain two sentences; watch reversed logic (all A are B doesn’t make every B an A)."],neg:["Negation","not, none, didn’t reject, not without. Read the double negative slowly."]};
+const VT=[
+["qual","Several of the refinery’s maintenance crews now work twelve-hour shifts, a change introduced after last year’s audit.","All maintenance crews at the refinery work twelve-hour shifts.",2,"“Several” doesn’t tell you about the others. They might or might not."],
+["qual","Most of the 40 applicants had a degree in engineering; the remainder held science degrees.","Some applicants held science degrees.",0,"“The remainder” is the applicants who weren’t engineers — at least one person."],
+["qual","Only a minority of households in the survey owned a generator.","Most households in the survey owned a generator.",1,"A minority owned one, so most did not."],
+["qual","Many economists expect interest rates to fall next year.","Economists agree that interest rates will fall next year.",2,"“Many” isn’t all, and “expect” isn’t “will”."],
+["qual","Few of the volunteers had any prior experience.","Most volunteers had no prior experience.",0,"“Few” had experience means the large majority did not."],
+["poss","The new coating may extend pipeline life by up to ten years, according to early laboratory trials.","The new coating will extend pipeline life by ten years.",2,"“May … up to” is a possibility and a ceiling, not a promise."],
+["poss","Unless the permit is approved by March, construction cannot begin this year.","If the permit is approved by March, construction will begin this year.",2,"Approval is required, but the passage doesn’t say it is enough. Other things could still delay it."],
+["poss","Should demand keep growing at its current rate, the plant will reach full capacity by 2027.","The plant will reach full capacity by 2027.",2,"Only if demand keeps growing — the statement drops the condition."],
+["poss","The drug has been shown to reduce symptoms in some patients.","The drug cures the illness.",2,"Reducing symptoms in some patients isn’t curing the illness."],
+["freq","Graduate trainees typically spend their first six months on an offshore rotation.","Every graduate trainee spends the first six months offshore.",2,"“Typically” allows exceptions; you can’t tell whether there are any."],
+["freq","The plant has never recorded a lost-time injury since it opened in 2015.","The plant recorded a lost-time injury in 2018.",1,"2018 is after 2015, and the passage says none were recorded."],
+["freq","The ferry service rarely runs on public holidays.","The ferry service never runs on public holidays.",1,"“Rarely” means it does run occasionally, which contradicts “never”."],
+["cause","Sales of bottled water rose sharply in the same quarter that the city’s tap water supply was interrupted.","The supply interruption caused the rise in bottled water sales.",2,"Same quarter is timing, not cause. The passage never links them."],
+["cause","Because the main compressor failed, output fell by a third in June.","Output fell in June as a result of the compressor failure.",0,"“Because” states the cause; “as a result of” is a paraphrase."],
+["cause","Students who attended the revision classes scored higher on average than those who did not.","The revision classes improved students’ scores.",2,"Stronger students may simply have chosen to attend. A difference isn’t proof of cause."],
+["out","The company’s head office is in Lagos, and its largest field operations are in the Niger Delta.","Lagos is the capital of Nigeria.",2,"The passage says nothing about capitals. (In real life it’s Abuja — but that’s outside knowledge, which you never use.)"],
+["out","The report describes natural gas as the cleanest of the fossil fuels it reviewed.","Natural gas produces less carbon dioxide than coal when burned.",2,"Probably true in reality, but the passage doesn’t say coal was reviewed or what “cleanest” measured."],
+["scope","In the northern region, broadband use doubled between 2019 and 2023.","Broadband use across the country doubled between 2019 and 2023.",2,"One region isn’t the country."],
+["scope","Women made up 30% of the new intake, up from 25% the previous year.","More women joined in the new intake than the previous year.",2,"A bigger share isn’t a bigger number — the intake sizes aren’t given."],
+["scope","The orchestra performed three works by Mozart and one by a living composer.","The orchestra performed four works in total.",2,"The passage doesn’t say those were the only works performed."],
+["scope","Every member of the safety committee completed the first-aid course.","At least one member of the safety committee completed the first-aid course.",0,"If every member did, at least one did."],
+["time","The firm employed 1,200 people in 2020.","The firm employs 1,200 people.",2,"A 2020 figure says nothing about today."],
+["time","Until 2018, the scholarship was open only to engineering students; it is now open to all science students.","In 2016 only engineering students could apply for the scholarship.",0,"2016 is before 2018, when it was engineering only."],
+["time","The CEO, who joined from a rival firm in 2019, previously ran that firm’s Asian division.","The CEO has worked for more than one company.",0,"The rival firm and the current firm are two companies."],
+["comp","Plant A produced more fertiliser than Plant B, and Plant C produced more than Plant A.","Plant B produced the least fertiliser of the three plants.",0,"C > A > B, so B is lowest."],
+["comp","Diesel prices rose by 12% in January, more than in any other month that year.","Diesel prices were highest in January.",2,"The biggest rise isn’t the highest price. Prices could have kept rising later by smaller amounts."],
+["comp","Of the three proposals, the board described the solar project as the most promising.","The solar project will be the most profitable of the three proposals.",2,"“Most promising” is the board’s view, not a fact about profit."],
+["comp","Rising costs, staff shortages and new regulations have all slowed the project.","Rising costs are the main reason the project has slowed.",2,"Three reasons, no ranking. Nothing says which is the main one."],
+["comp","Rainfall in July was double the June figure but only half the August figure.","August had four times as much rainfall as June.",0,"July = 2 × June and August = 2 × July = 4 × June."],
+["para","Applicants who fail to submit a transcript will not be considered.","A transcript is required for an application to be considered.",0,"Same rule in different words."],
+["para","The survey found that fewer than half of respondents trusted online reviews.","Less than 50% of respondents trusted online reviews.",0,"“Fewer than half” = “less than 50%”."],
+["para","The policy is not without its critics.","Some people have criticised the policy.",0,"“Not without critics” = it has critics."],
+["con","The pilot scheme, launched in 2021, was abandoned after eight months.","The pilot scheme ran for more than a year.",1,"Eight months is less than a year."],
+["con","Membership is free for students; all other members pay an annual fee.","Students pay an annual membership fee.",1,"The passage says membership is free for students."],
+["con","The company’s revenue grew from ₦40 billion to ₦50 billion over the year.","Revenue grew by 20% over the year.",1,"10 ÷ 40 = 25%. A figure in the passage rules it out. (Dividing by 50 gives the trap 20%.)"],
+["con","The new terminal can handle 15 million passengers a year, three times the capacity of the old one.","The old terminal could handle 5 million passengers a year.",0,"15 ÷ 3 = 5 — True by a quick calculation from the passage."],
+["logic","All engineers on the project hold a safety certificate. Tolu is an engineer on the project.","Tolu holds a safety certificate.",0,"All engineers have one; Tolu is an engineer."],
+["logic","All engineers on the project hold a safety certificate. Bisi holds a safety certificate.","Bisi is an engineer on the project.",2,"Reversed logic. Non-engineers may hold certificates too."],
+["logic","Flights to Abuja leave every two hours from 6 a.m. The last flight leaves at 8 p.m.","There are eight flights to Abuja each day.",0,"6, 8, 10, 12, 2, 4, 6, 8 — eight departures."],
+["neg","None of the samples tested positive for contamination.","At least one sample tested positive for contamination.",1,"“None” directly contradicts “at least one”."],
+["neg","The manager did not reject the proposal outright; she asked for a revised budget.","The manager approved the proposal.",2,"Not rejecting isn’t approving. Asking for a revision leaves it undecided."],
+["neg","The inspectors found no evidence that the valve had been tampered with.","The valve had not been tampered with.",2,"No evidence of tampering isn’t proof that none happened."]];
+
+/* abstract rule spotter */
+const ruleCats=e=>{const out=new Set();(e||"").split(/\n|Rule \d+:/).forEach(l=>{if(!l.trim())return;for(const [n,rx] of ABC)if(rx.test(l))out.add(n)});return [...out]};
+const allAbs=()=>PQ?PQ.abstract.flatMap(T=>T.qs.map(q=>({T,q}))):[];
+
+let LB=null; /* live drill state */
+function labTimer(){clearInterval(LB&&LB.h);if(!LB||LB.kind!=="sprint")return;LB.h=setInterval(()=>{if(!LB||V.v!=="lab"){clearInterval(LB&&LB.h);return}if(LB.pause)return;const left=LB.secs-(Date.now()-LB.t0-LB.paused)/1000;const el=$("#lbt");if(el){el.textContent=Math.max(0,Math.ceil(left))+"s";el.classList.toggle("warn",left<10)}if(left<=0)endSprint()},250)}
+function startSprint(k){const secs=k==="mix"?180:60;LB={kind:"sprint",k,secs,t0:Date.now(),paused:0,c:0,a:0,miss:[],cur:null,fb:null};nextSprintQ();go("lab",{lab:"num"});labTimer()}
+function nextSprintQ(){const k=LB.k==="mix"?D.pick(DRK):LB.k;LB.cur={...DR[k].g(),dk:k};LB.fb=null}
+function sprintAns(i){if(!LB||LB.fb)return;const q=LB.cur,ok=i===q.a;LB.a++;const L=labS(),st=L.n[q.dk]||(L.n[q.dk]={a:0,c:0,best:0});st.a++;if(ok){LB.c++;st.c++;nextSprintQ();save();return render()}LB.miss.push(q);LB.fb={i};LB.pause=Date.now();save();render()}
+function sprintNext(){if(LB.pause){LB.paused+=Date.now()-LB.pause;LB.pause=0}nextSprintQ();render()}
+function endSprint(){clearInterval(LB.h);if(LB.pause){LB.paused+=Date.now()-LB.pause;LB.pause=0}const L=labS(),key=LB.k;const st=L.n["best_"+key]||0;LB.done=true;LB.newBest=LB.c>st;if(LB.newBest)L.n["best_"+key]=LB.c;S.xp+=LB.c*2;S.dates[today()]=1;save();render()}
+function startTraps(){const L=labS(),pool=VT.map((x,i)=>i);const w=i=>{const t=L.v[VT[i][0]];return Math.random()+(t&&t.a?(t.c/t.a):0.5)};LB={kind:"traps",list:pool.map(i=>[w(i),i]).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]),i:0,c:0,res:[]};go("lab",{lab:"verb"})}
+function trapAns(i){const it=VT[LB.list[LB.i]];if(LB.res[LB.i]!=null)return;const ok=i===it[3];LB.res[LB.i]=i;if(ok)LB.c++;const L=labS(),t=L.v[it[0]]||(L.v[it[0]]={a:0,c:0});t.a++;if(ok)t.c++;S.dates[today()]=1;save();render()}
+function startSpot(){const pool=seenSort(allAbs(),x=>"rs"+x.T.t+"-"+x.q.n).slice(0,10);LB={kind:"spot",list:pool,i:0,sel:[],stage:0,score:0,ans:null,c:0};go("lab",{lab:"abs"})}
+function startPick2(){LB={kind:"p2",i:0,sel:[],done:false,c:0,res:[]};go("lab",{lab:"verb"})}
+
+function vLab(){
+  const L=labS(),tab=V.lab||"num";
+  const tabs=`<div class="tabs"><button class="${tab==="num"?"on":""}" data-act="labtab" data-t="num">Numerical reflexes</button><button class="${tab==="verb"?"on":""}" data-act="labtab" data-t="verb">Verbal traps</button>${PQ?`<button class="${tab==="abs"?"on":""}" data-act="labtab" data-t="abs">Abstract rule-spotter</button>`:""}<button class="${tab==="sheet"?"on":""}" data-act="labtab" data-t="sheet">Night-before sheet</button></div>`;
+  const head=`<section class="hero"><div><span class="small mut">Speed Lab</span><h1>Train the skill, not just the question</h1><p class="mut">Short drills that build the reflexes behind every Dragnet question: instant conversions, spotting verbal traps and naming abstract rules on sight. Drills here are original practice, except where a past-paper source is named.</p></div></section>`;
+  /* live drills */
+  if(LB&&LB.kind==="sprint"&&tab==="num"){
+    if(LB.done){const pct=LB.a?Math.round(LB.c/LB.a*100):0;return head+tabs+`<div class="card"><h2>${LB.k==="mix"?"Mixed 3-minute sprint":DR[LB.k].n}: ${LB.c} correct</h2><p class="mut">${LB.a} attempted · ${pct}% accuracy${LB.newBest?" · new best":""}. ${LB.c>=(LB.k==="mix"?30:12)?"Exam pace. Keep it there.":`Target: ${LB.k==="mix"?30:12}+ in ${LB.k==="mix"?"3 minutes":"60 seconds"} with no more than one slip.`}</p>${LB.miss.length?`<h3 style="margin-top:14px">Review your misses</h3><ul class="small" style="padding-left:18px;line-height:1.6">${LB.miss.map(q=>`<li><b>${esc(q.q)}</b> → ${esc(q.opts[q.a])}<br><span class="mut">${esc(q.tip)}</span></li>`).join("")}</ul>`:""}<div class="row" style="margin-top:14px"><button class="btn pri" data-act="sprint" data-k="${LB.k}">Go again</button><button class="btn" data-act="labdone">All drills</button></div></div>`}
+    const q=LB.cur,fb=LB.fb;
+    return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><span class="small mut">${LB.k==="mix"?"Mixed sprint · "+DR[q.dk].n:DR[LB.k].n}</span><span class="row" style="gap:12px;align-items:center"><b>${LB.c} ✓</b><b class="tmr" id="lbt">${LB.secs}s</b></span></div><p class="stmt" style="font-size:20px;margin:16px 0">${esc(q.q)}</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${fb?(i===q.a?"right":i===fb.i?"wrong":""):""}" data-act="sp" data-i="${i}" ${fb?"disabled":""}><span class="bub">${L5[i]}</span><span>${esc(o)}</span><span class="mk">${fb&&i===q.a?"✓":fb&&i===fb.i?"✗":""}</span></button>`).join("")}</div>${fb?`<div class="fb no" style="margin-top:12px"><b>Not quite — clock paused</b><span>${esc(q.tip)}</span><button class="btn pri" data-act="spnext">Next</button></div>`:""}<div class="row" style="margin-top:14px"><button class="btn" data-act="spend">End sprint</button></div></div>`}
+  if(LB&&LB.kind==="traps"&&tab==="verb"){
+    if(LB.i>=LB.list.length){const by={};LB.list.forEach((ix,j)=>{const k=VT[ix][0];by[k]=by[k]||{a:0,c:0};by[k].a++;if(LB.res[j]===VT[ix][3])by[k].c++});const miss=Object.entries(by).filter(([k,v])=>v.c<v.a);return head+tabs+`<div class="card"><h2>${LB.c} / ${LB.list.length} traps beaten</h2>${miss.length?`<p class="mut" style="margin:8px 0">Traps that caught you this round:</p><div class="traps">${miss.map(([k])=>`<div class="trap"><b>${TT[k][0]}</b>${esc(TT[k][1])}</div>`).join("")}</div>`:`<p class="mut">Clean round. Try the pack’s verbal tests under time next.</p>`}<div class="row" style="margin-top:14px"><button class="btn pri" data-act="traps">Another 12</button><button class="btn" data-act="labdone">Back</button></div></div>`}
+    const it=VT[LB.list[LB.i]],r=LB.res[LB.i],done=r!=null;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small mut">Trap ${LB.i+1} of ${LB.list.length} · original practice</span><b>${LB.c} ✓</b></div><div class="psg" style="margin:12px 0">${esc(it[1])}</div><p class="stmt"><b>Statement:</b> ${esc(it[2])}</p><div class="opts" style="margin-top:12px">${KEYS.map((k,i)=>`<button class="opt ${done?(i===it[3]?"right":i===r?"wrong":""):""}" data-act="tp" data-i="${i}" ${done?"disabled":""}><span class="bub">${L5[i]}</span><span>${k}</span><span class="mk">${done&&i===it[3]?"✓":done&&i===r?"✗":""}</span></button>`).join("")}</div>${done?`<div class="fb ${r===it[3]?"ok":"no"}" style="margin-top:12px"><b>${r===it[3]?"Right":"It’s "+KEYS[it[3]]} · ${TT[it[0]][0]}</b><span>${esc(it[4])}</span><span class="small mut">${esc(TT[it[0]][1])}</span><button class="btn pri" data-act="tpnext">${LB.i+1<LB.list.length?"Next":"See results"}</button></div>`:""}<div class="row" style="margin-top:14px"><button class="btn" data-act="labdone">Exit drill</button></div></div>`}
+  if(LB&&LB.kind==="p2"&&tab==="verb"&&PQ&&PQ.pick2){
+    const P2=PQ.pick2,qs=P2.qs;if(LB.i>=qs.length)return head+tabs+`<div class="card"><h2>${LB.c} / ${qs.length} fully right</h2><p class="mut">A question only counts when both picks are right — the real test usually marks it the same way.</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="pick2">Again</button><button class="btn" data-act="labdone">Back</button></div></div>`;
+    const q=qs[LB.i],psg=P2.passages[q.p],done=LB.res[LB.i]!=null;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small mut">Question ${LB.i+1} of ${qs.length} · ${esc(P2.src)}</span><b>${LB.c} ✓</b></div><details style="margin:12px 0" ${LB.i%4===0?"open":""}><summary class="small"><b>Passage</b> (tap to show or hide)</summary><div class="psg" style="margin-top:8px">${esc(psg)}</div></details><p class="stmt"><b>Which two of these statements must be true?</b></p><div class="opts" style="margin-top:10px">${q.o.map((o,i)=>{const on=LB.sel.includes(i),ok=q.a.includes(i);return `<button class="opt ${done?(ok?"right":on?"wrong":""):on?"sel":""}" data-act="p2t" data-i="${i}" ${done?"disabled":""}><span class="bub">${L5[i]}</span><span>${esc(o)}${done?`<br><span class="small mut">${esc(q.e[i])}</span>`:""}</span><span class="mk">${done&&ok?"✓":done&&on?"✗":""}</span></button>`}).join("")}</div>${done?`${q.note?`<p class="small" style="margin-top:10px"><b>Key note:</b> ${esc(q.note)}</p>`:""}<div class="row" style="margin-top:12px"><button class="btn pri" data-act="p2next">${LB.i+1<qs.length?"Next":"Finish"}</button></div>`:`<div class="row" style="margin-top:12px"><button class="btn pri" data-act="p2check" ${LB.sel.length===2?"":"disabled"}>Check (${LB.sel.length}/2 picked)</button></div>`}<div class="row" style="margin-top:14px"><button class="btn" data-act="labdone">Exit drill</button></div></div>`}
+  if(LB&&LB.kind==="spot"&&tab==="abs"&&PQ){
+    if(LB.i>=LB.list.length)return head+tabs+`<div class="card"><h2>${LB.c} / ${LB.list.length} answered correctly</h2><p class="mut">Rule spotting: ${LB.score} rule types named correctly this round. Your misses by rule type are tracked below — drill the one you miss most.</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="spot">Another 10</button><button class="btn" data-act="labdone">Back</button></div></div>`;
+    const {T,q}=LB.list[LB.i],cats=ruleCats(q.e),im=`<img class="pqimg ab" src="pq/aimg/${esc(q.img)}" alt="Figure sequence with options A to E" data-act="zoom">`;
+    const chipsH=ABC.map(([n])=>{const on=LB.sel.includes(n),hit=cats.includes(n);const cls=LB.stage?(hit&&on?"right":hit?"miss":on?"wrong":""):on?"sel":"";return `<button class="chip ${cls}" data-act="rchip" data-n="${esc(n)}" ${LB.stage?"disabled":""}>${esc(n)}${LB.stage&&hit&&!on?" · missed":""}</button>`}).join("");
+    const opts=LB.stage?`<p class="stmt" style="margin-top:14px">${esc(q.q)}</p><div class="opts lt">${[0,1,2,3,4].map(i=>`<button class="opt ${LB.ans!=null?(i===q.a?"right":i===LB.ans?"wrong":""):""}" data-act="rans" data-i="${i}" ${LB.ans!=null?"disabled":""}><span class="bub">${L5[i]}</span><span class="mk">${LB.ans!=null&&i===q.a?"✓":LB.ans!=null&&i===LB.ans?"✗":""}</span></button>`).join("")}</div>`:"";
+    return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small mut">${LB.i+1} of ${LB.list.length} · Prep pack · Abstract test ${T.t} · Q${q.n}</span><b>${LB.c} ✓</b></div><div style="margin:10px 0">${im}</div><p class="small"><b>Step 1.</b> Which rule types are at work? Tap every one you see${LB.stage?"":", then check"}.</p><div class="chips">${chipsH}</div>${LB.stage?`<div class="psg small" style="margin-top:10px;white-space:pre-line"><b>The pack’s rules</b>\n${esc(q.e)}</div><p class="small mut">Rule types are read from the pack’s wording, so treat the tags as a guide.</p>`:`<div class="row" style="margin-top:12px"><button class="btn pri" data-act="rcheck">Check my rules</button></div>`}${LB.stage?`<p class="small" style="margin-top:12px"><b>Step 2.</b> Now use the rules to eliminate.</p>`:""}${opts}${LB.ans!=null?`<div class="row" style="margin-top:12px"><button class="btn pri" data-act="rnext">${LB.i+1<LB.list.length?"Next figure":"Finish"}</button></div>`:""}<div class="row" style="margin-top:14px"><button class="btn" data-act="labdone">Exit drill</button></div></div>`}
+  /* menus */
+  if(tab==="num"){const tiles=DRK.map(k=>{const b=L.n["best_"+k],st=L.n[k];return `<button class="card tile" data-act="sprint" data-k="${k}"><b>${DR[k].n}</b><span class="small mut">${DR[k].d}</span><span class="small">${b!=null?`Best ${b} in 60s`:"Not tried"}${st&&st.a?` · ${Math.round(st.c/st.a*100)}% accurate`:""}</span></button>`}).join("");
+    return head+tabs+`<div class="card exban"><div><h2>Mixed 3-minute sprint</h2><p>All 12 drills shuffled. Target 30+ correct. Wrong answers pause the clock and show the shortcut.</p></div><div class="row"><button class="btn pri" data-act="sprint" data-k="mix">Start · 3 min</button>${L.n.best_mix!=null?`<span class="small">Best ${L.n.best_mix}</span>`:""}</div></div><h2 style="margin:20px 0 10px">60-second drills</h2><div class="tiles">${tiles}</div>
+    <h2 style="margin:22px 0 10px">Reference: memorise these</h2><div class="grid2"><div class="card"><h3>Fractions ↔ %</h3><div class="ftab">${FP.map(([f,p])=>`<span><b>${f}</b>${pctS(p)}</span>`).join("")}</div></div><div class="card"><h3>Multipliers</h3><ul class="small" style="padding-left:18px;line-height:1.8"><li>+5% → ×1.05 · +15% → ×1.15 · +25% → ×1.25</li><li>−10% → ×0.9 · −20% → ×0.8 · −35% → ×0.65</li><li>Reverse +20%: ÷1.2 = ×5/6 · reverse +25%: ÷1.25 = ×0.8</li><li>Reverse −20%: ÷0.8 = ×1.25 · reverse −25%: ÷0.75 = ×4/3</li><li>+10% then +10% = +21% · +20% then −20% = −4%</li><li>+50% then −50% = −25% · +25% then −20% = 0%</li></ul><h3 style="margin-top:10px">Divide by 5, 25, 125</h3><p class="small">÷5 = ×2 ÷10 · ÷25 = ×4 ÷100 · ÷125 = ×8 ÷1,000</p></div></div>`}
+  if(tab==="verb"){const rows=Object.entries(TT).map(([k,t])=>{const x=L.v[k];return `<li class="trow"><span><b>${t[0]}</b><br><span class="small mut">${esc(t[1])}</span></span><span class="small">${x&&x.a?`${x.c}/${x.a}`:"—"}</span></li>`}).join("");
+    return head+tabs+`<div class="card exban"><div><h2>Trap trainer</h2><p>Twelve short statements, each built around one trick examiners use. You see the trap’s name after every answer, and the trainer serves more of the traps that catch you.</p></div><div class="row"><button class="btn pri" data-act="traps">Start 12 traps</button></div></div>
+    ${PQ&&PQ.pick2?`<div class="card" style="margin-top:14px"><h2>“Which two must be true?”</h2><p class="mut small" style="margin:6px 0 10px">A third verbal format from your Drive folder (${esc(PQ.pick2.src)}): two passages, eight questions, pick the two true statements out of four. One answer in the booklet is wrong; the app uses the corrected key and says why.</p><button class="btn" data-act="pick2">Practise · 8 questions</button></div>`:""}
+    <div class="card" style="margin-top:14px"><h2>Decision rule in 10 seconds</h2><ol class="small" style="padding-left:18px;line-height:1.8;margin:8px 0 0"><li>Find the sentence the statement is about.</li><li>Does it say the same thing (maybe in other words)? → <b>True</b>.</li><li>Does it say something that makes the statement impossible? → <b>False</b>.</li><li>Anything else — extra detail, stronger wording, a cause, a ranking, a different time or group? → <b>Cannot Say</b>.</li></ol></div>
+    <h2 style="margin:22px 0 10px">Your trap record</h2><ul class="tlist">${rows}</ul>`}
+  if(tab==="abs"&&PQ){const rs=L.rs,rows=ABC.map(([n])=>{const x=rs[n];return `<li class="trow"><span><b>${n}</b></span><span class="small">${x&&x.a?`spotted ${x.c}/${x.a} (${Math.round(x.c/x.a*100)}%)${x.f?` · ${x.f} false alarms`:""}`:"—"}</span></li>`}).join("");
+    return head+tabs+`<div class="card exban"><div><h2>Rule-spotter</h2><p>Real pack figures. First name the rule types you can see, then check them against the pack’s rules, then answer. Naming the rules quickly is what makes elimination fast.</p></div><div class="row"><button class="btn pri" data-act="spot">Start · 10 figures</button></div></div><div class="card" style="margin-top:14px"><h2>The 20-second scan</h2><ol class="small" style="padding-left:18px;line-height:1.8;margin:8px 0 0"><li><b>Count</b> things in frames 1 and 2 (shapes, dots, lines, sides). Changed? That’s a counting rule.</li><li><b>Pick one object</b> and follow its position frame by frame. Moving around corners → movement.</li><li><b>Shading</b>: does a black/white pattern flip or move?</li><li><b>Rotation</b>: does an arrow or line turn by 45° or 90°?</li><li><b>Shape</b>: does one shape become another, or gain a side?</li><li>Apply the first rule you’re sure of to the options and <b>cross out</b> the misfits before looking for the next.</li></ol></div><h2 style="margin:22px 0 10px">Your rule-spotting record</h2><ul class="tlist">${rows}</ul>`}
+  return head+tabs+SHEET;
+}
+const SHEET=`<div class="card"><h2>Night-before sheet</h2><p class="mut small">Read this on Friday night and once on Saturday morning. Nothing new after that.</p>
+<h3 style="margin-top:14px">Numerical</h3><ol class="small" style="padding-left:18px;line-height:1.75">
+<li>Read the question first, then the chart. Find the unit line (thousands? millions? %?).</li>
+<li>% change = change ÷ <b>original</b>. “Higher than X” → divide by X.</li>
+<li>Reverse %: divide by the multiplier (÷1.2), never subtract.</li>
+<li>Successive %: multiply (1.1 × 0.9 = 0.99 → −1%).</li>
+<li>Never average percentages or averages from groups of different sizes — total ÷ total.</li>
+<li>Percentage points ≠ percent.</li>
+<li>Estimate first, then use the options: if they’re far apart, a rough answer is enough.</li>
+<li>Last digit and odd/even checks remove options for free.</li>
+<li>Cumulative charts: this month = this total − last total.</li>
+<li>One minute rule: flag, guess, move on. Come back if there’s time.</li></ol>
+<h3 style="margin-top:12px">Verbal</h3><ol class="small" style="padding-left:18px;line-height:1.75">
+<li>Passage only. Real-world facts don’t count.</li>
+<li>Cannot Say was the answer to about 4 in 10 of the pack’s statements — don’t be afraid of it.</li>
+<li>False needs a contradiction; missing information is Cannot Say.</li>
+<li>Watch: some/most/all · may/will · usually/always · caused/linked · main/most · then/now · % vs number.</li>
+<li>Paraphrase is still True — check for synonyms before choosing Cannot Say.</li>
+<li>Read the statement first, then find its sentence.</li></ol>
+<h3 style="margin-top:12px">Abstract</h3><ol class="small" style="padding-left:18px;line-height:1.75">
+<li>Most figures combine two or three rules: movement (73% of pack questions), shape change, shading, alternation.</li>
+<li>Check one feature at a time across every frame: count → position → shading → rotation → shape.</li>
+<li>Find one rule, eliminate, repeat. You rarely need to picture the answer.</li>
+<li>Count the step size between every pair of frames — steps can grow (1, 2, 3).</li>
+<li>Odd one out: find what three share (symmetry, count, touching, direction).</li>
+<li>No rule in 40–60 seconds? Guess, flag, move on.</li></ol>
+<h3 style="margin-top:12px">On the day</h3><ol class="small" style="padding-left:18px;line-height:1.75">
+<li>Read each section’s on-screen instructions: timing, calculator, going back.</li>
+<li>Pace check every 5 minutes (about 5 questions per 5 minutes).</li>
+<li>Never leave a blank unless the instructions say wrong answers lose marks.</li>
+<li>Scratch paper and pen ready; close every other tab.</li></ol></div>`;
 
 /* ---------- render & events ---------- */
 function render(){
   ros.forEach(r=>r.disconnect());ros=[];FIG={};
   document.body.classList.toggle("qm",V.v==="quiz");
   let h="";
-  try{h=V.v==="home"?vHome():V.v==="days"?vDays():V.v==="day"?vDay():V.v==="quiz"?vQuiz():V.v==="result"?vResult():V.v==="cards"?vCards():V.v==="pq"?vPQ():V.v==="exam"?vExam():vStats()}catch(e){h=`<div class="card"><h2>Something went wrong</h2><p class="mut">${esc(e.message)}</p><button class="btn" data-act="nav" data-v="home">Home</button></div>`}
+  try{h=V.v==="home"?vHome():V.v==="days"?vDays():V.v==="day"?vDay():V.v==="quiz"?vQuiz():V.v==="result"?vResult():V.v==="cards"?vCards():V.v==="pq"?vPQ():V.v==="exam"?vExam():V.v==="lab"?vLab():vStats()}catch(e){h=`<div class="card"><h2>Something went wrong</h2><p class="mut">${esc(e.message)}</p><button class="btn" data-act="nav" data-v="home">Home</button></div>`}
   app.innerHTML=h;chips();mountCharts();if(V.v==="quiz")saveQ();
   const exd=$("#exd");if(exd)exd.addEventListener("change",()=>{S.prefs.examDate=exd.value;save();render()});
   const tq=$("#tq");if(tq)tq.addEventListener("input",()=>{const s=tq.value.trim().toLowerCase();document.querySelectorAll("#tl li").forEach(li=>{li.style.display=!s||li.dataset.s.includes(s)?"":"none"})});
 }
-function go(v,extra={}){if(Q&&!Q.done&&V.v==="quiz"&&v!=="quiz"){stopTimer()}V={...V,...extra,v};const h=v==="day"?"day-"+V.day:v;try{if(location.hash!=="#"+h)history.replaceState(null,"","#"+h)}catch(e){}render();window.scrollTo(0,0)}
+function go(v,extra={}){if(v!=="lab"&&LB){clearInterval(LB.h);LB=null}if(Q&&!Q.done&&V.v==="quiz"&&v!=="quiz"){stopTimer()}V={...V,...extra,v};const h=v==="day"?"day-"+V.day:v;try{if(location.hash!=="#"+h)history.replaceState(null,"","#"+h)}catch(e){}render();window.scrollTo(0,0)}
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),2200)}
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const act=b.dataset.act;
@@ -1442,6 +1611,24 @@ document.addEventListener("click",e=>{
   if(act==="y23full")return start2023();
   if(act==="simpref"){S.prefs[b.dataset.k]=b.dataset.val;save();return render()}
   if(act==="extab"){V.extab=b.dataset.t;return render()}
+  if(act==="labtab"){if(LB)clearInterval(LB.h);LB=null;V.lab=b.dataset.t;return render()}
+  if(act==="labdone"){if(LB)clearInterval(LB.h);LB=null;return render()}
+  if(act==="sprint")return startSprint(b.dataset.k);
+  if(act==="sp")return sprintAns(+b.dataset.i);
+  if(act==="spnext")return sprintNext();
+  if(act==="spend")return endSprint();
+  if(act==="traps")return startTraps();
+  if(act==="tp")return trapAns(+b.dataset.i);
+  if(act==="tpnext"){LB.i++;render();window.scrollTo(0,0);return}
+  if(act==="pick2")return startPick2();
+  if(act==="p2t"){const i=+b.dataset.i,s=LB.sel;LB.sel=s.includes(i)?s.filter(x=>x!==i):s.length<2?[...s,i]:[s[1],i];return render()}
+  if(act==="p2check"){const q=PQ.pick2.qs[LB.i];const ok=LB.sel.length===2&&LB.sel.every(x=>q.a.includes(x));LB.res[LB.i]=ok;if(ok)LB.c++;const L=labS();L.p2.a=(L.p2.a||0)+1;if(ok)L.p2.c=(L.p2.c||0)+1;S.dates[today()]=1;save();return render()}
+  if(act==="p2next"){LB.i++;LB.sel=[];render();window.scrollTo(0,0);return}
+  if(act==="spot")return startSpot();
+  if(act==="rchip"){const n=b.dataset.n;LB.sel=LB.sel.includes(n)?LB.sel.filter(x=>x!==n):[...LB.sel,n];return render()}
+  if(act==="rcheck"){const {q}=LB.list[LB.i],cats=ruleCats(q.e),L=labS();cats.forEach(n=>{const x=L.rs[n]||(L.rs[n]={a:0,c:0,f:0});x.a++;if(LB.sel.includes(n)){x.c++;LB.score++}});LB.sel.filter(n=>!cats.includes(n)).forEach(n=>{const x=L.rs[n]||(L.rs[n]={a:0,c:0,f:0});x.f=(x.f||0)+1});LB.stage=1;save();return render()}
+  if(act==="rans"){const {T,q}=LB.list[LB.i];LB.ans=+b.dataset.i;if(LB.ans===q.a)LB.c++;const L=labS();L.rsq.a++;if(LB.ans===q.a)L.rsq.c++;const id="rs"+T.t+"-"+q.n;S.seen[id]=(S.seen[id]||0)+1;S.dates[today()]=1;save();return render()}
+  if(act==="rnext"){LB.i++;LB.sel=[];LB.stage=0;LB.ans=null;render();window.scrollTo(0,0);return}
   if(!Q&&["opt","hint","nextq","quit","tag","prev","flag","jump","submit","retry","simgo"].includes(act))return;
   if(act==="opt")return answer(+b.dataset.i);
   if(act==="hint"){Q.ans[Q.i].hint=true;return render()}
@@ -1465,6 +1652,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.target.matches("input,textarea"))return;
+  if(V.v==="lab"&&LB&&LB.kind==="sprint"&&!LB.done){const k=e.key.toLowerCase();let i="abcd".indexOf(k);if(i<0&&/^[1-4]$/.test(k))i=+k-1;if(LB.fb&&(k==="enter"||k===" ")){e.preventDefault();return sprintNext()}if(i>=0&&i<LB.cur.opts.length){e.preventDefault();return sprintAns(i)}return}
   if(V.v==="quiz"&&Q&&!Q.done){if(Q.sections&&Q.intro)return;const k=e.key.toLowerCase(),q=Q.list[Q.i];let i="abcdef".indexOf(k);if(i<0&&/^[1-6]$/.test(k))i=+k-1;
     if(i>=0&&i<q.opts.length){e.preventDefault();return answer(i)}
     if(k==="h"&&Q.mode!=="exam"&&Q.ans[Q.i].c===null){Q.ans[Q.i].hint=true;return render()}
@@ -1472,7 +1660,7 @@ document.addEventListener("keydown",e=>{
     if((k==="enter"||k==="arrowright")&&Q.ans[Q.i].c!==null){e.preventDefault();next()}return}
   if(V.v==="cards"&&CD){if(e.key===" "){e.preventDefault();CD.flip=!CD.flip;render()}else if(e.key==="ArrowRight"&&CD.flip)cardMove(true);else if(e.key==="ArrowLeft"&&CD.flip)cardMove(false)}
 });
-function route(){const h=(location.hash||"").slice(1);if(V.v==="quiz"&&Q&&!Q.done)return;const m=h.match(/^day-([1-8])$/);if(m){V={...V,v:"day",day:+m[1]}}else if(["home","days","cards","stats","pq","exam"].includes(h)){V={...V,v:h}}else V={...V,v:"home"};render()}
+function route(){const h=(location.hash||"").slice(1);if(V.v==="quiz"&&Q&&!Q.done)return;const m=h.match(/^day-([1-8])$/);if(m){V={...V,v:"day",day:+m[1]}}else if(["home","days","cards","stats","pq","exam","lab"].includes(h)){V={...V,v:h}}else V={...V,v:"home"};render()}
 window.addEventListener("hashchange",route);
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 if(!resumeQ())route();
